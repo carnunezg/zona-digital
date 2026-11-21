@@ -1,0 +1,88 @@
+/** Piezas de diseño reutilizables. */
+
+/** Retraso escalonado para animaciones: style={stagger(i)} */
+export function stagger(i: number, step = 100, base = 0) {
+  return { "--d": `${base + i * step}ms`, "--i": i } as React.CSSProperties;
+}
+
+export function Section({
+  id,
+  children,
+  className = "",
+  labelledBy,
+}: {
+  id?: string;
+  children: React.ReactNode;
+  className?: string;
+  labelledBy?: string;
+}) {
+  return (
+    <section id={id} aria-labelledby={labelledBy} className={`relative overflow-hidden py-20 sm:py-28 ${className}`}>
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">{children}</div>
+    </section>
+  );
+}
+
+export function SectionHeader({
+  id,
+  eyebrow,
+  title,
+  subtitle,
+}: {
+  id: string;
+  eyebrow: string;
+  title: React.ReactNode;
+  subtitle?: string;
+}) {
+  return (
+    <div className="relative max-w-3xl">
+      <p data-reveal className="eyebrow">
+        {eyebrow}
+      </p>
+      <h2 id={id} data-reveal style={stagger(1)} className="display mt-3 text-5xl text-ink sm:text-6xl lg:text-7xl">
+        {title}
+      </h2>
+      {subtitle && (
+        <p data-reveal style={stagger(2)} className="mt-4 text-lg text-muted sm:text-xl">
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Círculo decorativo grande, como en los anuncios. */
+export function DecoCircle({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute -z-0 aspect-square rounded-full bg-deco ${className}`}
+    />
+  );
+}
+
+/** Ícono de línea dentro de un cuadrado suave. */
+export function IconBox({ children, solid = false }: { children: React.ReactNode; solid?: boolean }) {
+  return (
+    <span
+      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition duration-500 group-hover:-rotate-6 group-hover:scale-110 ${
+        solid ? "bg-brand text-on-brand" : "border border-line bg-card-2 text-accent light:bg-card"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** Número que cuenta al aparecer; los lectores de pantalla leen solo el valor final. */
+export function CountUp({ value, className = "" }: { value: string; className?: string }) {
+  if (!/\d/.test(value)) return <span className={className}>{value}</span>;
+  return (
+    <span className={className}>
+      <span aria-hidden data-count>
+        {value}
+      </span>
+      <span className="sr-only">{value}</span>
+    </span>
+  );
+}

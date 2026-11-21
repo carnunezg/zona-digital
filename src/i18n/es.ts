@@ -1,0 +1,372 @@
+// Textos del sitio en español. La versión en inglés (en.ts) debe tener la misma estructura.
+
+export const es = {
+  meta: {
+    title:
+      "Zona Digital | Páginas web y sistemas de reservas en Concepción y San Pedro de la Paz",
+    description:
+      "Páginas web y sistemas de reservas en Concepción y San Pedro de la Paz. Tu web + reservas online + dashboard con agenda, clientes y ventas, con soporte local y cercano.",
+    ogAlt: "Zona Digital, desarrollo web profesional",
+  },
+  a11y: {
+    skip: "Saltar al contenido",
+    menuOpen: "Abrir menú",
+    menuClose: "Cerrar menú",
+    theme: "Cambiar entre modo claro y oscuro",
+    language: "Idioma",
+    floatingWa: "Escríbeme por WhatsApp",
+    mainNav: "Navegación principal",
+    home: "Zona Digital, ir al inicio",
+  },
+  brand: { tagline: "Desarrollo web profesional", area: "Concepción · San Pedro de la Paz" },
+  nav: [
+    { href: "#servicios", label: "Servicios" },
+    { href: "#planes", label: "Planes" },
+    { href: "#mantencion", label: "Mantención" },
+    { href: "#como-trabajo", label: "Cómo trabajo" },
+    { href: "#contacto", label: "Contacto" },
+  ],
+  cta: {
+    whatsapp: "Escríbeme por WhatsApp",
+    whatsappShort: "WhatsApp",
+    defaultMessage: "Hola Carlos, vi la página de Zona Digital y me gustaría más información.",
+  },
+  hero: {
+    titleA: "Tu negocio,",
+    titleB: "ordenado",
+    titleC: "y en internet",
+    subtitle: "Página web + sistema de reservas y gestión, hecho a tu medida.",
+    lead: "No te entrego solo una página bonita: también el sistema para administrar tu negocio — reservas, clientes, ventas y reportes — con soporte local y cercano.",
+    idealFor: "Ideal para",
+    tags: ["Emprendimientos", "Pymes", "Independientes", "Negocios locales"],
+    secondary: "Ver planes",
+    benefits: [
+      "Reservas online 24/7",
+      "Dashboard con agenda y ventas",
+      "Dominio y correo propio",
+      "Soporte local y cercano",
+    ],
+    mockup: {
+      label:
+        "Ilustración: un notebook con el dashboard del negocio y un celular donde un cliente reserva su hora.",
+      business: "Tu Negocio",
+      menu: ["Dashboard", "Reservas", "Clientes", "Ventas", "Reportes"],
+      today: "Agenda de hoy",
+      export: "Exportar Excel",
+      stats: [
+        { label: "Reservas hoy", value: "8" },
+        { label: "Confirmadas", value: "6" },
+        { label: "Ventas hoy", value: "$96.000" },
+      ],
+      rows: [
+        { time: "10:00", text: "Cliente · Servicio", status: "Atendida", done: true },
+        { time: "11:30", text: "Cliente · Servicio", status: "Confirmada", done: false },
+        { time: "13:00", text: "Cliente · Servicio", status: "Confirmada", done: false },
+      ],
+      bookTitle: "Reserva tu hora",
+      chooseDay: "Elige el día",
+      chooseTime: "Elige la hora",
+      days: [
+        ["Lun", "23"],
+        ["Mar", "24"],
+        ["Mié", "25"],
+        ["Jue", "26"],
+      ],
+      confirm: "Confirmar reserva",
+      toastTitle: "Nueva reserva",
+      toastText: "Mar 24 · 13:00",
+      reminder: "Recordatorio enviado",
+    },
+  },
+  marquee: [
+    "Páginas web",
+    "Reservas online",
+    "Agenda ordenada",
+    "Ventas del día",
+    "Reportes en Excel",
+    "Dominio .cl",
+    "Correo profesional",
+    "Soporte local",
+  ],
+  beforeAfter: {
+    eyebrow: "Servicios",
+    titleA: "¿Todavía agendas por WhatsApp y",
+    titleB: "en un cuaderno?",
+    beforeTitle: "Antes",
+    before: [
+      "Contestar mensajes todo el día para dar horas",
+      "Horas cruzadas y clientes que no llegan",
+      "Sumar a mano lo que vendiste en el día",
+      "No saber cuánto ganaste en el mes",
+    ],
+    afterTitle: "Con tu sistema",
+    after: [
+      "Tus clientes reservan solos, a cualquier hora",
+      "Agenda ordenada y recordatorio antes de cada cita",
+      "Dashboard con lo que vendiste hoy y en el mes",
+      "Reportes del mes en Excel",
+    ],
+    diagTitle: "Diagnóstico gratis en tu negocio",
+    diagText:
+      "Voy a tu local y te muestro cómo funcionaría con tus servicios y tus precios.",
+    diagCta: "Agendar diagnóstico",
+    diagMessage: "Hola Carlos, me interesa el diagnóstico gratis para mi negocio.",
+  },
+  plans: {
+    eyebrow: "Planes",
+    titleA: "Elige tu",
+    titleB: "plan",
+    subtitle: "Pago único · hasta 3 cuotas · sin letra chica",
+    popular: "Más elegido",
+    launch: "Precio de lanzamiento · solo para los primeros 10 clientes",
+    regularPrice: "Precio normal",
+    launchPrice: "Precio de lanzamiento",
+    items: [
+      {
+        name: "Web Presencia",
+        description:
+          "Ideal para emprendimientos: página profesional adaptada a celular, con WhatsApp, mapa de tu ubicación y formulario de contacto.",
+        priceLabel: "Lista en 5 días",
+        price: "$69.990",
+        oldPrice: "$79.990",
+        features: ["Adaptada a celular", "Botón de WhatsApp", "Mapa de tu ubicación", "Formulario de contacto"],
+        cta: "Quiero mi web",
+        message: "Hola Carlos, me interesa el plan Web Presencia con precio de lanzamiento ($69.990).",
+        featured: false,
+      },
+      {
+        name: "Web + Reservas",
+        description:
+          "Tu web completa con reservas online y un dashboard con agenda, clientes y ventas. Ideal para barberías, centros estéticos, manicure y kinesiología.",
+        priceLabel: "Desde",
+        price: "$249.990",
+        oldPrice: "$299.990",
+        features: ["Reservas online 24/7", "Agenda y clientes", "Ventas del día y del mes", "Reportes en Excel"],
+        cta: "Quiero reservas online",
+        message: "Hola Carlos, me interesa el plan Web + Reservas con precio de lanzamiento (desde $249.990).",
+        featured: true,
+      },
+      {
+        name: "Sistema a medida",
+        description:
+          "Para pymes y empresas: portal administrativo con usuarios, cotizaciones, reportes en Excel y lo que tu negocio necesite.",
+        priceLabel: "Precio según proyecto",
+        price: "Cotiza",
+        oldPrice: "",
+        features: ["Portal administrativo", "Usuarios y permisos", "Cotizaciones", "Reportes en Excel"],
+        cta: "Cotizar mi sistema",
+        message: "Hola Carlos, quiero cotizar un sistema a medida para mi empresa.",
+        featured: false,
+      },
+    ],
+    monthlyA: "Suma el",
+    monthlyB: "Plan Mensual",
+    monthlyC: ": hosting, dominio, correo, respaldos y soporte desde",
+    monthlyPrice: "$24.990 al mes",
+  },
+  maintenance: {
+    eyebrow: "Planes de mantención mensual",
+    title: "Tu web segura y siempre funcionando",
+    perMonth: "/mes",
+    badge: "Incluye base de datos",
+    items: [
+      {
+        kicker: "Para páginas web",
+        name: "Mantención Web",
+        price: "$24.990",
+        text: "Tu página en línea, protegida y con soporte si algo falla.",
+        featured: false,
+      },
+      {
+        kicker: "Para web + reservas y sistemas",
+        name: "Mantención Sistema",
+        price: "$44.990",
+        text: "Todo lo anterior, más tu base de datos, usuarios, reservas y dashboard respaldados.",
+        featured: true,
+      },
+    ],
+    includesTitle: "Ambos planes incluyen",
+    includes: ["Dominio .cl", "Hosting", "Certificado SSL", "Correo profesional", "Respaldos", "Monitoreo"],
+    guarantees: [
+      { strong: "Tu dominio y tus datos", rest: " siempre a tu nombre" },
+      { strong: "Si tu web se cae,", rest: " la reviso en menos de 2 horas" },
+      { strong: "WhatsApp directo", rest: " con el ingeniero" },
+      { strong: "Respuesta", rest: " el mismo día hábil" },
+    ],
+    disclaimer:
+      "Los planes no incluyen cambios de diseño, nuevas secciones ni nuevas funciones. Si necesitas alguno, te envío un precio cerrado antes de empezar, sin sorpresas.",
+  },
+  projects: {
+    eyebrow: "Proyectos",
+    title: "Trabajo real, funcionando",
+    subtitle: "Algunos de los sistemas que he construido. Los datos que ves aquí son de ejemplo.",
+    items: [
+      {
+        id: "zona-creativa",
+        name: "Zona Creativa",
+        type: "Página web + portal administrativo con reservas",
+        text: "Sitio para mostrar los servicios y un portal interno para gestionar reservas, clientes y ventas del día.",
+        tags: ["Página web", "Reservas online", "Dashboard"],
+        url: "",
+      },
+      {
+        id: "transporte",
+        name: "Portal de transporte",
+        type: "Portal administrativo para conductores",
+        text: "Sistema para una empresa de transporte: control de conductores, viajes y reportes. Se muestra con datos ficticios para proteger al cliente.",
+        tags: ["Usuarios", "Viajes", "Reportes en Excel"],
+        url: "",
+      },
+    ],
+    visit: "Ver proyecto",
+    nextTitle: "¿Tu negocio es el próximo?",
+    nextText: "Cuéntame qué necesitas y te muestro una demo con tus servicios y precios.",
+    nextCta: "Conversemos",
+    testimonialsTitle: "Lo que dicen mis clientes",
+    // Agrega testimonios reales aquí (con permiso del cliente) y aparecerá la sección.
+    testimonials: [] as { quote: string; name: string; business: string }[],
+    mock: {
+      transport: {
+        title: "Viajes de hoy",
+        cols: ["Conductor", "Ruta", "Estado"],
+        rows: [
+          ["J. Pérez", "Concepción → Talcahuano", "En ruta"],
+          ["M. Soto", "San Pedro → Coronel", "Finalizado"],
+          ["R. Díaz", "Concepción → Chiguayante", "Asignado"],
+        ],
+        stats: [
+          ["Conductores", "12"],
+          ["Viajes hoy", "34"],
+        ],
+      },
+      creative: {
+        title: "Reservas de la semana",
+        stats: [
+          ["Reservas", "42"],
+          ["Clientes nuevos", "9"],
+        ],
+      },
+    },
+  },
+  process: {
+    eyebrow: "Cómo trabajo",
+    title: "Simple, claro y sin sorpresas",
+    steps: [
+      {
+        title: "Diagnóstico gratis en tu negocio",
+        text: "Voy a tu local (o hacemos videollamada), entiendo cómo trabajas hoy y qué te quita tiempo.",
+      },
+      {
+        title: "Demo con tus servicios y precios",
+        text: "Te muestro cómo se vería tu web y tu sistema con tu información real, antes de que pagues.",
+      },
+      {
+        title: "Desarrollo y entrega",
+        text: "Construyo tu página y tu sistema, los revisamos juntos y los dejamos funcionando con tu dominio.",
+      },
+      {
+        title: "Capacitación y soporte",
+        text: "Te enseño a usarlo paso a paso y sigo disponible por WhatsApp cuando lo necesites.",
+      },
+    ],
+  },
+  about: {
+    eyebrow: "Sobre mí",
+    title: "Páginas web que trabajan por tu negocio",
+    name: "Ing. Carlos Núñez Gómez",
+    role: "Ingeniero en Sistemas · San Pedro de la Paz",
+    photoAlt: "Foto de Carlos Núñez Gómez",
+    photoPlaceholder: "Foto próximamente",
+    paragraphs: [
+      "Soy Carlos Núñez, Ingeniero en Sistemas. Hago páginas web y sistemas de reservas para negocios de Concepción y alrededores.",
+      "No hago páginas para que solo se vean bonitas: las hago para que te lleguen clientes, puedan reservar solos y tú sepas cuánto vendes. Desde el diseño hasta la publicación, todo lo hago yo, así que siempre hablas con quien construyó tu página.",
+    ],
+    whyTitle: "Cerca de tu negocio",
+    whyText:
+      "Puedo ir a tu local, mostrarte la demo con tus servicios y enseñarte a usar tu página en persona. Atiendo Concepción, San Pedro de la Paz, Talcahuano y alrededores, y también de forma remota.",
+    facts: [
+      { value: "5 días", label: "para tener lista tu Web Presencia" },
+      { value: "24/7", label: "tus clientes pueden reservar" },
+      { value: "100%", label: "tu dominio y tus datos a tu nombre" },
+    ],
+  },
+  faq: {
+    eyebrow: "Preguntas frecuentes",
+    title: "Resolvemos tus dudas",
+    items: [
+      {
+        q: "¿Qué es un dominio, un hosting y un certificado SSL?",
+        a: "El dominio es la dirección de tu página (por ejemplo, tunegocio.cl). El hosting es el lugar donde tu página vive en internet, encendida las 24 horas. El certificado SSL es el candado que aparece en el navegador: protege los datos de tus clientes y da confianza. Los tres van incluidos en la mantención mensual.",
+      },
+      {
+        q: "¿Qué incluye la mantención mensual y qué no?",
+        a: "Incluye dominio .cl, hosting, certificado SSL, correo profesional, respaldos, monitoreo y soporte si algo falla (si tu web se cae, la reviso en menos de 2 horas). No incluye cambios de diseño, nuevas secciones ni nuevas funciones: si necesitas alguno, te envío un precio cerrado antes de empezar, sin sorpresas.",
+      },
+      {
+        q: "¿Cuánto se demora mi página?",
+        a: "El plan Web Presencia queda lista en 5 días desde que tengo tus textos, fotos y logo. En Web + Reservas y sistemas a medida el plazo depende de cuántos servicios y funciones necesites; te lo confirmo por escrito en la demo, antes de empezar.",
+      },
+      {
+        q: "¿Cómo se paga? ¿Puedo pagar en cuotas?",
+        a: "Los planes son de pago único y puedes pagarlos en hasta 3 cuotas, sin letra chica. La forma de pago y el calendario de cuotas los acordamos antes de comenzar. La mantención se paga mes a mes.",
+      },
+      {
+        q: "¿La página y el dominio son míos?",
+        a: "Sí. Tu dominio y tus datos siempre quedan a tu nombre. Si algún día decides cambiarte, te los entrego sin problema.",
+      },
+      {
+        q: "¿Necesito saber de computación para usar el sistema?",
+        a: "No. Está pensado para que lo uses desde el celular o el computador sin complicaciones, y te capacito paso a paso al entregarlo.",
+      },
+      {
+        q: "¿Trabajas fuera de Concepción?",
+        a: "Atiendo presencialmente Concepción, San Pedro de la Paz, Talcahuano y alrededores. Para otras ciudades trabajo de forma remota por videollamada y WhatsApp.",
+      },
+    ],
+  },
+  contact: {
+    eyebrow: "Contacto",
+    title: "Conversemos de tu negocio",
+    text: "Escríbeme por WhatsApp y te respondo el mismo día hábil. Si prefieres, déjame tus datos en el formulario y te contacto yo.",
+    bigCta: "Escríbeme por WhatsApp",
+    waMessage:
+      "Hola Carlos, vi la página de Zona Digital. Tengo un negocio y me gustaría ordenar mis reservas y ventas. ¿Podemos conversar?",
+    areaTitle: "Zona de atención",
+    area: "Concepción, San Pedro de la Paz, Talcahuano y alrededores. También remoto.",
+    form: {
+      title: "O déjame tus datos",
+      name: "Nombre",
+      contact: "WhatsApp o correo",
+      business: "Tu negocio (opcional)",
+      businessPlaceholder: "Ej: barbería en San Pedro de la Paz",
+      interest: "¿Qué te interesa?",
+      interestOptions: [
+        "Web Presencia",
+        "Web + Reservas",
+        "Sistema a medida",
+        "Mantención mensual",
+        "Aún no lo sé",
+      ],
+      message: "Mensaje",
+      messagePlaceholder: "Cuéntame brevemente qué necesitas",
+      submit: "Enviar mensaje",
+      sending: "Enviando…",
+      success: "¡Gracias! Recibí tu mensaje y te contactaré pronto.",
+      error: "No se pudo enviar el formulario. Puedes mandarme el mismo mensaje por WhatsApp:",
+      errorCta: "Enviar por WhatsApp",
+      required: "Completa tu nombre, tu contacto y el mensaje.",
+      waIntro: "Hola Carlos, te escribo desde la página de Zona Digital.",
+    },
+  },
+  footer: {
+    text: "Páginas web y sistemas de reservas y gestión para negocios de Concepción, San Pedro de la Paz y alrededores.",
+    areaTitle: "Zona de atención",
+    area: "Concepción · San Pedro de la Paz · Talcahuano · Remoto",
+    contactTitle: "Contacto",
+    navTitle: "Navegación",
+    rights: "Todos los derechos reservados.",
+  },
+  notFound: { title: "Página no encontrada", back: "Volver al inicio" },
+};
+
+export type Dictionary = typeof es;

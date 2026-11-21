@@ -1,0 +1,103 @@
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * Efectos de movimiento de todo el sitio (sin librerías):
+ *  - [data-reveal]     aparece al entrar en pantalla
+ *  - [data-count]      el número cuenta hasta su valor (ej. "$299.990")
+ *  - [data-spotlight]  foco de luz que sigue al cursor
+ *  - [data-tilt]       inclinación 3D según la posición del cursor
+ *  - <header>          sombra al hacer scroll
+ */
+export function MotionEffects() {
+  useEffect(() => {
+    (window as unknown as { __zdMotion?: boolean }).__zdMotion = true;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const cleanups: (() => void)[] = [];
+
+    // --- Aparición al hacer scroll + contadores ---
+    const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const counters = document.querySelectorAll<HTMLElement>("[data-count]");
+    if (reduce || !("IntersectionObserver" in window)) {
+      reveals.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target as HTMLElement;
+            if (el.hasAttribute("data-count")) countUp(el);
+            else el.classList.add("is-visible");
+            io.unobserve(el);
+          }
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      );
+      reveals.forEach((el) => io.observe(el));
+      counters.forEach((el) => io.observe(el));
+      cleanups.push(() => io.disconnect());
+    }
+
+    // --- Foco de luz e inclinación 3D (solo con mouse) ---
+    if (finePointer && !reduce) {
+      let frame = 0;
+      const onMove = (e: PointerEvent) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const target = e.target as Element | null;
+          const card = target?.closest<HTMLElement>("[data-spotlight]");
+          if (card) {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            card.style.setProperty("--my", `${e.clientY - r.top}px`);
+          }
+          document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > window.innerHeight) return;
+            const dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+            const dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+            el.style.transform = `perspective(1400px) rotateY(${dx * 9}deg) rotateX(${-dy * 7}deg)`;
+          });
+        });
+      };
+      window.addEventListener("pointermove", onMove, { passive: true });
+      cleanups.push(() => {
+        window.removeEventListener("pointermove", onMove);
+        cancelAnimationFrame(frame);
+      });
+    }
+
+    // --- Encabezado con sombra al hacer scroll ---
+    const header = document.querySelector("header");
+    const onScroll = () => header?.toggleAttribute("data-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    cleanups.push(() => window.removeEventListener("scroll", onScroll));
+
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
+
+  return null;
+}
+
+/** Anima "$299.990" desde $0, respetando el separador de miles original. */
+function countUp(el: HTMLElement) {
+  const original = el.textContent ?? "";
+  const match = original.match(/^(\D*)(\d[\d.,]*)(.*)$/);
+  if (!match) return;
+  const [, prefix, num, suffix] = match;
+  const sep = num.replace(/\d/g, "")[0] ?? "";
+  const target = parseInt(num.replace(/\D/g, ""), 10);
+  const format = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  const duration = 1600;
+  const start = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(2, -10 * t); // easeOutExpo
+    el.textContent = t < 1 ? `${prefix}${format(Math.round(target * eased))}${suffix}` : original;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
