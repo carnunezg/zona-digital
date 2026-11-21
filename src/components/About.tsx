@@ -41,7 +41,7 @@ export function About({ d }: { d: Dictionary }) {
               aria-hidden
               className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-navy/90 via-navy/40 to-transparent"
             />
-            <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-navy/75 px-4 py-3 backdrop-blur-md">
+            <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-navy/90 px-4 py-3">
               <LogoMark className="h-9 w-9 shrink-0" />
               <div className="leading-tight">
                 <p className="font-bold text-cream">{a.name}</p>

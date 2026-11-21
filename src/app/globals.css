@@ -143,22 +143,21 @@ details[open] .faq-chevron {
 
 /* ---------- Aparición al hacer scroll ----------
    Solo se ocultan si el script marcó <html data-anim>; sin JavaScript todo se ve normal. */
+/* Sin desenfoque (blur): es de lo más costoso para el celular. Solo transparencia + movimiento. */
 html[data-anim] [data-reveal] {
   opacity: 0;
   translate: 0 40px;
   scale: 0.97;
-  filter: blur(8px);
   transition:
     opacity 0.9s var(--ease-out),
     translate 0.9s var(--ease-out),
     scale 0.9s var(--ease-out),
-    filter 0.9s var(--ease-out),
     transform 0.5s var(--ease-out),
     box-shadow 0.5s var(--ease-out),
     border-color 0.3s,
     background-color 0.3s;
   /* el retraso escalonado solo aplica a la aparición, no a los efectos al pasar el mouse */
-  transition-delay: var(--d, 0ms), var(--d, 0ms), var(--d, 0ms), var(--d, 0ms), 0s, 0s, 0s, 0s;
+  transition-delay: var(--d, 0ms), var(--d, 0ms), var(--d, 0ms), 0s, 0s, 0s, 0s;
 }
 html[data-anim] [data-reveal="left"] {
   translate: -60px 0;
@@ -172,7 +171,6 @@ html[data-anim] [data-reveal="zoom"] {
 }
 html[data-anim] [data-reveal="line"] {
   opacity: 1;
-  filter: none;
   translate: none;
   scale: 0 1;
   transform-origin: left;
@@ -182,7 +180,6 @@ html[data-anim] [data-reveal].is-visible {
   opacity: 1;
   translate: none;
   scale: none;
-  filter: none;
 }
 
 /* Barras que crecen cuando su bloque aparece */
@@ -200,15 +197,14 @@ html[data-anim] .is-visible .grow-on-reveal {
   animation: enter-up 1s var(--ease-out) both;
   animation-delay: var(--d, 0ms);
 }
+/* El titular se ve desde el primer instante (sin ocultarlo): solo se acomoda con un leve movimiento.
+   Así Google lo cuenta como visible de inmediato. */
 .line-mask {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
 }
 .line-in {
   display: block;
-  animation: line-up 1.1s cubic-bezier(0.16, 0.9, 0.2, 1) both;
+  animation: title-in 0.7s var(--ease-out) both;
   animation-delay: var(--d, 0ms);
 }
 .text-shine {
@@ -217,22 +213,22 @@ html[data-anim] .is-visible .grow-on-reveal {
   background-clip: text;
   color: transparent;
   animation:
-    line-up 1.1s cubic-bezier(0.16, 0.9, 0.2, 1) both,
-    shine-text 6s 1.6s ease-in-out infinite;
-  animation-delay: var(--d, 0ms), 1.6s;
+    title-in 0.7s var(--ease-out) both,
+    shine-text 6s ease-in-out infinite;
+  animation-delay: var(--d, 0ms), 1.2s;
 }
 
-/* Luces de fondo */
+/* Luces de fondo: degradado radial (sin filtro de desenfoque, mucho más liviano) */
 .aurora {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.32;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  opacity: 0.4;
   pointer-events: none;
   animation: drift 18s ease-in-out infinite alternate;
 }
 [data-theme="light"] .aurora {
-  opacity: 0.22;
+  opacity: 0.25;
 }
 
 /* ---------- Ilustración ---------- */
@@ -296,6 +292,15 @@ html[data-anim] .is-visible .grow-on-reveal {
 .glow-border {
   position: relative;
   border-color: transparent !important;
+}
+/* Resplandor: sombra fija en una capa aparte; solo se anima su opacidad (barato para el celular) */
+.glow-border::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  box-shadow: 0 0 70px -10px color-mix(in srgb, var(--brand) 75%, transparent);
+  pointer-events: none;
   animation: glow-pulse 4s ease-in-out infinite;
 }
 .glow-border::before {
@@ -411,17 +416,15 @@ details[open]::details-content {
   from {
     opacity: 0;
     transform: translateY(30px);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
-@keyframes line-up {
+@keyframes title-in {
   from {
-    transform: translateY(110%) rotate(3deg);
+    transform: translateY(0.18em);
   }
   to {
     transform: none;
@@ -512,10 +515,10 @@ details[open]::details-content {
 @keyframes glow-pulse {
   0%,
   100% {
-    box-shadow: 0 0 30px -12px color-mix(in srgb, var(--brand) 60%, transparent);
+    opacity: 0.35;
   }
   50% {
-    box-shadow: 0 0 70px -10px color-mix(in srgb, var(--brand) 75%, transparent);
+    opacity: 1;
   }
 }
 @keyframes shine-sweep {
@@ -541,6 +544,15 @@ details[open]::details-content {
   }
 }
 
+/* Pausa las animaciones continuas de las secciones que no están en pantalla.
+   MotionEffects marca <html data-loops> y la clase .in-view en las secciones visibles. */
+html[data-loops] [data-loop]:not(.in-view),
+html[data-loops] [data-loop]:not(.in-view) *,
+html[data-loops] [data-loop]:not(.in-view) *::before,
+html[data-loops] [data-loop]:not(.in-view) *::after {
+  animation-play-state: paused !important;
+}
+
 /* Respeta a quienes prefieren menos movimiento */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -559,6 +571,5 @@ details[open]::details-content {
     opacity: 1;
     translate: none;
     scale: none;
-    filter: none;
   }
 }

@@ -40,6 +40,31 @@ export function MotionEffects() {
       cleanups.push(() => io.disconnect());
     }
 
+    // --- Pausar animaciones continuas de las secciones fuera de pantalla ---
+    if ("IntersectionObserver" in window) {
+      const root = document.documentElement;
+      const zones = document.querySelectorAll<HTMLElement>("section, .marquee-wrap");
+      let first = true;
+      const loopIo = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) entry.target.classList.toggle("in-view", entry.isIntersecting);
+          if (first) {
+            first = false;
+            root.setAttribute("data-loops", ""); // recién ahora se activan las pausas
+          }
+        },
+        { rootMargin: "120px 0px" },
+      );
+      zones.forEach((el) => {
+        el.setAttribute("data-loop", "");
+        loopIo.observe(el);
+      });
+      cleanups.push(() => {
+        loopIo.disconnect();
+        root.removeAttribute("data-loops");
+      });
+    }
+
     // --- Foco de luz e inclinación 3D (solo con mouse) ---
     if (finePointer && !reduce) {
       let frame = 0;
