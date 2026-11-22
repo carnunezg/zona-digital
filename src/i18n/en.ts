@@ -200,23 +200,33 @@ export const en: Dictionary = {
   projects: {
     eyebrow: "Projects",
     title: "Real work, up and running",
-    subtitle: "Some of the systems I've built. The data shown here is sample data.",
+    subtitle:
+      "Systems I built that real businesses use today, on desktop and mobile. Client data in the screenshots is sample data.",
+    live: "Live",
     items: [
       {
         id: "zona-creativa",
         name: "Zona Creativa",
-        type: "Website + admin portal with bookings",
-        text: "A site to showcase services and an internal portal to manage bookings, clients and daily sales.",
-        tags: ["Website", "Online bookings", "Dashboard"],
+        type: "Website + booking and management system",
+        text: "Kids' party equipment rental. Clients pick games or packages and book online from their phone; the business manages bookings, PDF quotes, inventory, WhatsApp messages and monthly income from a single dashboard.",
+        tags: ["Online bookings", "PDF quotes", "Income dashboard", "WhatsApp messages"],
         url: "",
+        desktop: "/proyectos/zona-creativa-pc.webp",
+        mobile: "/proyectos/zona-creativa-celular.webp",
+        desktopAlt: "Zona Creativa financial dashboard with income, collected amounts and outstanding balance",
+        mobileAlt: "Zona Creativa website on a phone with the Book online button",
       },
       {
-        id: "transporte",
-        name: "Transport portal",
-        type: "Admin portal for drivers",
-        text: "A system for a transport company: drivers, trips and reports. Shown with fictitious data to protect the client.",
-        tags: ["Users", "Trips", "Excel reports"],
+        id: "taxi-oficial-ab",
+        name: "Taxi Oficial AB",
+        type: "Management and operations system",
+        text: "Airport transfer company. It organizes bookings, the daily schedule, drivers and partner companies; calculates commissions and amounts receivable, records expenses and shares the daily summary via WhatsApp or PDF.",
+        tags: ["Bookings and schedule", "Drivers", "Receivables", "PDF and Excel reports"],
         url: "",
+        desktop: "/proyectos/taxi-oficial-ab-pc.webp",
+        mobile: "/proyectos/taxi-oficial-ab-celular.webp",
+        desktopAlt: "Taxi Oficial AB dashboard with today's bookings, pending services and monthly summary",
+        mobileAlt: "Taxi Oficial AB daily summary on a phone with services and the Download PDF button",
       },
     ],
     visit: "View project",
@@ -225,28 +235,6 @@ export const en: Dictionary = {
     nextCta: "Let's talk",
     testimonialsTitle: "What my clients say",
     testimonials: [],
-    mock: {
-      transport: {
-        title: "Today's trips",
-        cols: ["Driver", "Route", "Status"],
-        rows: [
-          ["J. Pérez", "Concepción → Talcahuano", "On route"],
-          ["M. Soto", "San Pedro → Coronel", "Completed"],
-          ["R. Díaz", "Concepción → Chiguayante", "Assigned"],
-        ],
-        stats: [
-          ["Drivers", "12"],
-          ["Trips today", "34"],
-        ],
-      },
-      creative: {
-        title: "This week's bookings",
-        stats: [
-          ["Bookings", "42"],
-          ["New clients", "9"],
-        ],
-      },
-    },
   },
   process: {
     eyebrow: "How I work",

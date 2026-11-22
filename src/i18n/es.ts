@@ -199,23 +199,33 @@ export const es = {
   projects: {
     eyebrow: "Proyectos",
     title: "Trabajo real, funcionando",
-    subtitle: "Algunos de los sistemas que he construido. Los datos que ves aquí son de ejemplo.",
+    subtitle:
+      "Sistemas que construí y que hoy usan negocios reales, en computador y en celular. Los datos de clientes en las capturas son de ejemplo.",
+    live: "En funcionamiento",
     items: [
       {
         id: "zona-creativa",
         name: "Zona Creativa",
-        type: "Página web + portal administrativo con reservas",
-        text: "Sitio para mostrar los servicios y un portal interno para gestionar reservas, clientes y ventas del día.",
-        tags: ["Página web", "Reservas online", "Dashboard"],
+        type: "Página web + sistema de reservas y gestión",
+        text: "Arriendo de juegos infantiles para cumpleaños. Sus clientes eligen juegos o packs y reservan en línea desde el celular; el negocio administra reservas, cotizaciones en PDF, inventario, mensajes de WhatsApp y sus ingresos del mes en un solo panel.",
+        tags: ["Reservas online", "Cotizaciones PDF", "Panel de ingresos", "Mensajes WhatsApp"],
         url: "",
+        desktop: "/proyectos/zona-creativa-pc.webp",
+        mobile: "/proyectos/zona-creativa-celular.webp",
+        desktopAlt: "Panel de control financiero de Zona Creativa con ingresos, recaudado y saldo por cobrar",
+        mobileAlt: "Página web de Zona Creativa en el celular con el botón Reservar en línea",
       },
       {
-        id: "transporte",
-        name: "Portal de transporte",
-        type: "Portal administrativo para conductores",
-        text: "Sistema para una empresa de transporte: control de conductores, viajes y reportes. Se muestra con datos ficticios para proteger al cliente.",
-        tags: ["Usuarios", "Viajes", "Reportes en Excel"],
+        id: "taxi-oficial-ab",
+        name: "Taxi Oficial AB",
+        type: "Sistema de gestión y operaciones",
+        text: "Empresa de traslados al aeropuerto. Organiza reservas, agenda diaria, conductores y empresas con convenio; calcula comisiones y montos por cobrar, registra gastos y envía el resumen del día por WhatsApp o en PDF.",
+        tags: ["Reservas y agenda", "Conductores", "Por cobrar", "Reportes PDF y Excel"],
         url: "",
+        desktop: "/proyectos/taxi-oficial-ab-pc.webp",
+        mobile: "/proyectos/taxi-oficial-ab-celular.webp",
+        desktopAlt: "Dashboard de Taxi Oficial AB con reservas de hoy, servicios pendientes y resumen del mes",
+        mobileAlt: "Resumen del día de Taxi Oficial AB en el celular con los servicios y el botón Descargar PDF",
       },
     ],
     visit: "Ver proyecto",
@@ -225,28 +235,6 @@ export const es = {
     testimonialsTitle: "Lo que dicen mis clientes",
     // Agrega testimonios reales aquí (con permiso del cliente) y aparecerá la sección.
     testimonials: [] as { quote: string; name: string; business: string }[],
-    mock: {
-      transport: {
-        title: "Viajes de hoy",
-        cols: ["Conductor", "Ruta", "Estado"],
-        rows: [
-          ["J. Pérez", "Concepción → Talcahuano", "En ruta"],
-          ["M. Soto", "San Pedro → Coronel", "Finalizado"],
-          ["R. Díaz", "Concepción → Chiguayante", "Asignado"],
-        ],
-        stats: [
-          ["Conductores", "12"],
-          ["Viajes hoy", "34"],
-        ],
-      },
-      creative: {
-        title: "Reservas de la semana",
-        stats: [
-          ["Reservas", "42"],
-          ["Clientes nuevos", "9"],
-        ],
-      },
-    },
   },
   process: {
     eyebrow: "Cómo trabajo",
