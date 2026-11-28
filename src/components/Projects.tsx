@@ -33,7 +33,10 @@ function Showcase({ item }: { item: Item }) {
 
       {/* Celular */}
       <div className="absolute right-0 bottom-0 w-[30%] rounded-[1.4rem] border-[5px] border-navy bg-navy shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10 transition duration-700 group-hover:-translate-y-2 group-hover:rotate-1 sm:rounded-[1.8rem] sm:border-[7px]">
-        <div className="relative aspect-[600/1298] overflow-hidden rounded-[1rem] sm:rounded-[1.3rem]">
+        <div
+          style={{ aspectRatio: item.mobileRatio ?? "600 / 1298" }}
+          className="relative overflow-hidden rounded-[1rem] sm:rounded-[1.3rem]"
+        >
           <Image
             src={item.mobile}
             alt={item.mobileAlt}
