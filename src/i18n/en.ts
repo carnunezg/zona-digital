@@ -5,9 +5,9 @@ import type { Dictionary } from "./es";
 export const en: Dictionary = {
   meta: {
     title:
-      "Zona Digital | Websites and booking systems in Concepción and San Pedro de la Paz, Chile",
+      "Zona Digital | Websites and booking systems in Concepción, Chile",
     description:
-      "Websites and online booking systems in Concepción and San Pedro de la Paz, Chile. Your website + online bookings + a dashboard with schedule, clients and sales, with local, hands-on support.",
+      "Websites and online booking systems in Concepción, Chile. Your website + online bookings + a dashboard with schedule, clients and sales, with local, hands-on support.",
     ogAlt: "Zona Digital, professional web development",
   },
   a11y: {
@@ -20,7 +20,7 @@ export const en: Dictionary = {
     mainNav: "Main navigation",
     home: "Zona Digital, go to home",
   },
-  brand: { tagline: "Professional web development", area: "Concepción · San Pedro de la Paz" },
+  brand: { tagline: "Professional web development", area: "Concepción and nearby areas" },
   nav: [
     { href: "#servicios", label: "Services" },
     { href: "#planes", label: "Plans" },
@@ -287,7 +287,7 @@ export const en: Dictionary = {
     eyebrow: "About me",
     title: "Websites that work for your business",
     name: "Carlos Núñez Gómez",
-    role: "Systems Engineer · San Pedro de la Paz, Chile",
+    role: "Systems Engineer · Concepción, Chile",
     photoAlt: "Photo of Carlos Núñez Gómez",
     photoPlaceholder: "Photo coming soon",
     paragraphs: [
@@ -296,7 +296,7 @@ export const en: Dictionary = {
     ],
     whyTitle: "Close to your business",
     whyText:
-      "I can visit your shop, show you the demo with your services and teach you how to use your site in person. I serve Concepción, San Pedro de la Paz, Talcahuano and nearby areas, and I also work remotely.",
+      "I can visit your shop, show you the demo with your services and teach you how to use your site in person. I serve Concepción, Talcahuano and nearby areas, and I also work remotely.",
     facts: [
       { value: "5 days", label: "to get your Web Presence site ready" },
       { value: "24/7", label: "your clients can book" },
@@ -333,7 +333,7 @@ export const en: Dictionary = {
       },
       {
         q: "Do you work outside Concepción?",
-        a: "I work in person in Concepción, San Pedro de la Paz, Talcahuano and nearby areas. For other cities, I work remotely over video calls and WhatsApp.",
+        a: "I work in person in Concepción, Talcahuano and nearby areas. For other cities, I work remotely over video calls and WhatsApp.",
       },
     ],
   },
@@ -345,13 +345,13 @@ export const en: Dictionary = {
     waMessage:
       "Hi Carlos, I saw the Zona Digital website. I have a business and I'd like to organize my bookings and sales. Can we talk?",
     areaTitle: "Service area",
-    area: "Concepción, San Pedro de la Paz, Talcahuano and nearby areas. Remote work available too.",
+    area: "Concepción, Talcahuano and nearby areas. Remote work available too.",
     form: {
       title: "Or leave your details",
       name: "Name",
       contact: "WhatsApp or email",
       business: "Your business (optional)",
-      businessPlaceholder: "E.g. barbershop in San Pedro de la Paz",
+      businessPlaceholder: "E.g. barbershop in Concepción",
       interest: "What are you interested in?",
       interestOptions: [
         "Web Presence",
@@ -372,9 +372,9 @@ export const en: Dictionary = {
     },
   },
   footer: {
-    text: "Websites and booking and management systems for businesses in Concepción, San Pedro de la Paz and nearby areas.",
+    text: "Websites and booking and management systems for businesses in Concepción and nearby areas.",
     areaTitle: "Service area",
-    area: "Concepción · San Pedro de la Paz · Talcahuano · Remote",
+    area: "Concepción · Talcahuano · Remote",
     contactTitle: "Contact",
     navTitle: "Navigation",
     rights: "All rights reserved.",

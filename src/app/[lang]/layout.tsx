@@ -30,7 +30,6 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       lang === "es"
         ? [
             "páginas web Concepción",
-            "páginas web San Pedro de la Paz",
             "sistema de reservas",
             "desarrollo web Concepción",
             "agenda online barbería",

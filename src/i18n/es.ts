@@ -3,9 +3,9 @@
 export const es = {
   meta: {
     title:
-      "Zona Digital | Páginas web y sistemas de reservas en Concepción y San Pedro de la Paz",
+      "Zona Digital | Páginas web y sistemas de reservas en Concepción",
     description:
-      "Páginas web y sistemas de reservas en Concepción y San Pedro de la Paz. Tu web + reservas online + dashboard con agenda, clientes y ventas, con soporte local y cercano.",
+      "Páginas web y sistemas de reservas en Concepción. Tu web + reservas online + dashboard con agenda, clientes y ventas, con soporte local y cercano.",
     ogAlt: "Zona Digital, desarrollo web profesional",
   },
   a11y: {
@@ -18,7 +18,7 @@ export const es = {
     mainNav: "Navegación principal",
     home: "Zona Digital, ir al inicio",
   },
-  brand: { tagline: "Desarrollo web profesional", area: "Concepción · San Pedro de la Paz" },
+  brand: { tagline: "Desarrollo web profesional", area: "Concepción y alrededores" },
   nav: [
     { href: "#servicios", label: "Servicios" },
     { href: "#planes", label: "Planes" },
@@ -287,7 +287,7 @@ export const es = {
     eyebrow: "Sobre mí",
     title: "Páginas web que trabajan por tu negocio",
     name: "Ing. Carlos Núñez Gómez",
-    role: "Ingeniero en Sistemas · San Pedro de la Paz",
+    role: "Ingeniero en Sistemas · Concepción",
     photoAlt: "Foto de Carlos Núñez Gómez",
     photoPlaceholder: "Foto próximamente",
     paragraphs: [
@@ -296,7 +296,7 @@ export const es = {
     ],
     whyTitle: "Cerca de tu negocio",
     whyText:
-      "Puedo ir a tu local, mostrarte la demo con tus servicios y enseñarte a usar tu página en persona. Atiendo Concepción, San Pedro de la Paz, Talcahuano y alrededores, y también de forma remota.",
+      "Puedo ir a tu local, mostrarte la demo con tus servicios y enseñarte a usar tu página en persona. Atiendo Concepción, Talcahuano y alrededores, y también de forma remota.",
     facts: [
       { value: "5 días", label: "para tener lista tu Web Presencia" },
       { value: "24/7", label: "tus clientes pueden reservar" },
@@ -333,7 +333,7 @@ export const es = {
       },
       {
         q: "¿Trabajas fuera de Concepción?",
-        a: "Atiendo presencialmente Concepción, San Pedro de la Paz, Talcahuano y alrededores. Para otras ciudades trabajo de forma remota por videollamada y WhatsApp.",
+        a: "Atiendo presencialmente Concepción, Talcahuano y alrededores. Para otras ciudades trabajo de forma remota por videollamada y WhatsApp.",
       },
     ],
   },
@@ -345,13 +345,13 @@ export const es = {
     waMessage:
       "Hola Carlos, vi la página de Zona Digital. Tengo un negocio y me gustaría ordenar mis reservas y ventas. ¿Podemos conversar?",
     areaTitle: "Zona de atención",
-    area: "Concepción, San Pedro de la Paz, Talcahuano y alrededores. También remoto.",
+    area: "Concepción, Talcahuano y alrededores. También remoto.",
     form: {
       title: "O déjame tus datos",
       name: "Nombre",
       contact: "WhatsApp o correo",
       business: "Tu negocio (opcional)",
-      businessPlaceholder: "Ej: barbería en San Pedro de la Paz",
+      businessPlaceholder: "Ej: barbería en Concepción",
       interest: "¿Qué te interesa?",
       interestOptions: [
         "Web Presencia",
@@ -372,9 +372,9 @@ export const es = {
     },
   },
   footer: {
-    text: "Páginas web y sistemas de reservas y gestión para negocios de Concepción, San Pedro de la Paz y alrededores.",
+    text: "Páginas web y sistemas de reservas y gestión para negocios de Concepción y alrededores.",
     areaTitle: "Zona de atención",
-    area: "Concepción · San Pedro de la Paz · Talcahuano · Remoto",
+    area: "Concepción · Talcahuano · Remoto",
     contactTitle: "Contacto",
     navTitle: "Navegación",
     rights: "Todos los derechos reservados.",

@@ -39,11 +39,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     },
     address: {
       "@type": "PostalAddress",
-      addressLocality: "San Pedro de la Paz",
+      addressLocality: "Concepción",
       addressRegion: "Biobío",
       addressCountry: "CL",
     },
-    areaServed: ["Concepción", "San Pedro de la Paz", "Talcahuano"].map(
+    areaServed: ["Concepción", "Talcahuano", "Hualpén"].map(
       (name) => ({ "@type": "City", name }),
     ),
     priceRange: "$$",
