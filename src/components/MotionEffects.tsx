@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /**
  * Efectos de movimiento de todo el sitio (sin librerías):
  *  - [data-reveal]     aparece al entrar en pantalla
- *  - [data-count]      el número cuenta hasta su valor (ej. "$299.990")
+ *  - [data-count]      el precio baja hasta su valor (ej. "$299.990" → "$249.990")
  *  - [data-spotlight]  foco de luz que sigue al cursor
  *  - [data-tilt]       inclinación 3D según la posición del cursor
  *  - <header>          sombra al hacer scroll
@@ -107,7 +107,10 @@ export function MotionEffects() {
   return null;
 }
 
-/** Anima "$299.990" desde $0, respetando el separador de miles original. */
+/**
+ * Anima "$249.990" bajando desde un precio más alto (data-count="299990", o el doble si
+ * está vacío), para que se sienta como un descuento. Respeta el separador de miles original.
+ */
 function countUp(el: HTMLElement) {
   const original = el.textContent ?? "";
   const match = original.match(/^(\D*)(\d[\d.,]*)(.*)$/);
@@ -115,13 +118,16 @@ function countUp(el: HTMLElement) {
   const [, prefix, num, suffix] = match;
   const sep = num.replace(/\d/g, "")[0] ?? "";
   const target = parseInt(num.replace(/\D/g, ""), 10);
+  const given = parseInt(el.dataset.count ?? "", 10);
+  const from = given > target ? given : target * 2;
   const format = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
-  const duration = 1600;
+  const duration = 1800;
   const start = performance.now();
   const step = (now: number) => {
     const t = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(2, -10 * t); // easeOutExpo
-    el.textContent = t < 1 ? `${prefix}${format(Math.round(target * eased))}${suffix}` : original;
+    const value = Math.round((from - (from - target) * eased) / 10) * 10;
+    el.textContent = t < 1 ? `${prefix}${format(value)}${suffix}` : original;
     if (t < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);

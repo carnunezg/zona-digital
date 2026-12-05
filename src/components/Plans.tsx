@@ -86,6 +86,7 @@ export function Plans({ d }: { d: Dictionary }) {
                         )}
                         <CountUp
                           value={plan.price}
+                          from={plan.oldPrice}
                           className={`display block text-6xl tabular-nums sm:text-7xl ${
                             f ? "text-feat-accent" : plan.price.startsWith("$") ? "text-ink" : "text-accent"
                           }`}

@@ -75,11 +75,16 @@ export function IconBox({ children, solid = false }: { children: React.ReactNode
 }
 
 /** Número que cuenta al aparecer; los lectores de pantalla leen solo el valor final. */
-export function CountUp({ value, className = "" }: { value: string; className?: string }) {
+/**
+ * Precio animado que baja hasta su valor real, para dar sensación de descuento.
+ * `from`: precio desde el que parte (ej. el precio normal tachado); si no hay, parte del doble.
+ */
+export function CountUp({ value, from, className = "" }: { value: string; from?: string; className?: string }) {
   if (!/\d/.test(value)) return <span className={className}>{value}</span>;
+  const start = from ? from.replace(/\D/g, "") : "";
   return (
     <span className={className}>
-      <span aria-hidden data-count>
+      <span aria-hidden data-count={start}>
         {value}
       </span>
       <span className="sr-only">{value}</span>
