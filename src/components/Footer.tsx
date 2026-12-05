@@ -80,7 +80,7 @@ export function Footer({ d }: { d: Dictionary }) {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted sm:px-6">
+        <p className="mx-auto max-w-6xl py-6 pr-24 pl-4 text-sm text-muted sm:pr-28 sm:pl-6">
           © {site.year} {site.name} · {site.owner}. {f.rights}
         </p>
       </div>

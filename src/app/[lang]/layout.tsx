@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
             "sistema de reservas",
             "desarrollo web Concepción",
             "agenda online barbería",
-            "diseño web Talcahuano",
           ]
         : ["web design Concepción Chile", "booking system", "web development Chile"],
     alternates: {

@@ -18,7 +18,7 @@ export const es = {
     mainNav: "Navegación principal",
     home: "Zona Digital, ir al inicio",
   },
-  brand: { tagline: "Desarrollo web profesional", area: "Concepción y alrededores" },
+  brand: { tagline: "Desarrollo web profesional", area: "Concepción y alrededores · Remoto en Chile y el extranjero" },
   nav: [
     { href: "#servicios", label: "Servicios" },
     { href: "#planes", label: "Planes" },
@@ -291,12 +291,12 @@ export const es = {
     photoAlt: "Foto de Carlos Núñez Gómez",
     photoPlaceholder: "Foto próximamente",
     paragraphs: [
-      "Soy Carlos Núñez, Ingeniero en Sistemas. Hago páginas web y sistemas de reservas para negocios de Concepción y alrededores.",
+      "Soy Carlos Núñez, Ingeniero en Sistemas. Desarrollo páginas web y sistemas de reservas para negocios de Concepción, de todo Chile y del extranjero.",
       "No hago páginas para que solo se vean bonitas: las hago para que te lleguen clientes, puedan reservar solos y tú sepas cuánto vendes. Desde el diseño hasta la publicación, todo lo hago yo, así que siempre hablas con quien construyó tu página.",
     ],
     whyTitle: "Cerca de tu negocio",
     whyText:
-      "Puedo ir a tu local, mostrarte la demo con tus servicios y enseñarte a usar tu página en persona. Atiendo Concepción, Talcahuano y alrededores, y también de forma remota.",
+      "Si estás en Concepción o sus alrededores, puedo visitarte en tu negocio, mostrarte la demo con tus servicios y enseñarte a usar tu página en persona. Si lo prefieres, o estás en otra ciudad o país, trabajamos de forma remota con la misma cercanía y el mismo resultado.",
     facts: [
       { value: "5 días", label: "para tener lista tu Web Presencia" },
       { value: "24/7", label: "tus clientes pueden reservar" },
@@ -333,7 +333,7 @@ export const es = {
       },
       {
         q: "¿Trabajas fuera de Concepción?",
-        a: "Atiendo presencialmente Concepción, Talcahuano y alrededores. Para otras ciudades trabajo de forma remota por videollamada y WhatsApp.",
+        a: "Sí. Atiendo de forma presencial en Concepción y sus alrededores, y de forma remota a clientes de cualquier ciudad de Chile o del extranjero, por videollamada y WhatsApp. El proceso y la calidad son los mismos en ambos casos.",
       },
     ],
   },
@@ -345,7 +345,7 @@ export const es = {
     waMessage:
       "Hola Carlos, vi la página de Zona Digital. Tengo un negocio y me gustaría ordenar mis reservas y ventas. ¿Podemos conversar?",
     areaTitle: "Zona de atención",
-    area: "Concepción, Talcahuano y alrededores. También remoto.",
+    area: "Presencial en Concepción y sus alrededores. Remoto en todo Chile y el extranjero.",
     form: {
       title: "O déjame tus datos",
       name: "Nombre",
@@ -372,9 +372,9 @@ export const es = {
     },
   },
   footer: {
-    text: "Páginas web y sistemas de reservas y gestión para negocios de Concepción y alrededores.",
+    text: "Páginas web y sistemas de reservas y gestión para negocios de Concepción, de todo Chile y del extranjero.",
     areaTitle: "Zona de atención",
-    area: "Concepción · Talcahuano · Remoto",
+    area: "Presencial en Concepción y alrededores · Remoto en Chile y el extranjero",
     contactTitle: "Contacto",
     navTitle: "Navegación",
     rights: "Todos los derechos reservados.",

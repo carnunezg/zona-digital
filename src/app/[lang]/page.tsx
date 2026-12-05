@@ -43,9 +43,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       addressRegion: "Biobío",
       addressCountry: "CL",
     },
-    areaServed: ["Concepción", "Talcahuano", "Hualpén"].map(
-      (name) => ({ "@type": "City", name }),
-    ),
+    areaServed: [
+      { "@type": "City", name: "Concepción" },
+      { "@type": "Country", name: "Chile" },
+    ],
     priceRange: "$$",
     sameAs: Object.values(site.social).filter(Boolean),
     makesOffer: d.plans.items.map((p) => ({

@@ -36,7 +36,7 @@ export function Header({ lang, nav, tagline, cta, ctaShort, waMessage, a11y }: P
           <Logo tagline={tagline} compact />
         </a>
 
-        <nav aria-label={a11y.mainNav} className="hidden lg:block">
+        <nav aria-label={a11y.mainNav} className="hidden xl:block">
           <ul className="flex items-center gap-6">
             {nav.map((item) => (
               <li key={item.href}>
@@ -72,14 +72,14 @@ export function Header({ lang, nav, tagline, cta, ctaShort, waMessage, a11y }: P
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? a11y.menuClose : a11y.menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink xl:hidden"
           >
             {open ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-bg lg:hidden">
+      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-bg xl:hidden">
         <nav aria-label={a11y.mainNav} className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
           <ul className="flex flex-col">
             {nav.map((item) => (

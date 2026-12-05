@@ -20,7 +20,7 @@ export const en: Dictionary = {
     mainNav: "Main navigation",
     home: "Zona Digital, go to home",
   },
-  brand: { tagline: "Professional web development", area: "Concepción and nearby areas" },
+  brand: { tagline: "Professional web development", area: "Concepción and nearby areas · Remote worldwide" },
   nav: [
     { href: "#servicios", label: "Services" },
     { href: "#planes", label: "Plans" },
@@ -291,12 +291,12 @@ export const en: Dictionary = {
     photoAlt: "Photo of Carlos Núñez Gómez",
     photoPlaceholder: "Photo coming soon",
     paragraphs: [
-      "I'm Carlos Núñez, a Systems Engineer. I build websites and booking systems for businesses in Concepción and nearby areas.",
+      "I'm Carlos Núñez, a Systems Engineer. I build websites and booking systems for businesses in Concepción, across Chile and abroad.",
       "I don't build websites just to look pretty: I build them to bring you clients, let them book on their own and show you how much you're selling. From design to launch, I do everything myself, so you always talk to the person who built your site.",
     ],
     whyTitle: "Close to your business",
     whyText:
-      "I can visit your shop, show you the demo with your services and teach you how to use your site in person. I serve Concepción, Talcahuano and nearby areas, and I also work remotely.",
+      "If you're in or around Concepción, I can visit your business, show you the demo with your services and teach you how to use your site in person. If you prefer, or you're in another city or country, we work remotely with the same attention and the same results.",
     facts: [
       { value: "5 days", label: "to get your Web Presence site ready" },
       { value: "24/7", label: "your clients can book" },
@@ -333,7 +333,7 @@ export const en: Dictionary = {
       },
       {
         q: "Do you work outside Concepción?",
-        a: "I work in person in Concepción, Talcahuano and nearby areas. For other cities, I work remotely over video calls and WhatsApp.",
+        a: "Yes. I meet clients in person in Concepción and nearby areas, and I work remotely with clients anywhere in Chile or abroad over video calls and WhatsApp. The process and quality are the same either way.",
       },
     ],
   },
@@ -345,7 +345,7 @@ export const en: Dictionary = {
     waMessage:
       "Hi Carlos, I saw the Zona Digital website. I have a business and I'd like to organize my bookings and sales. Can we talk?",
     areaTitle: "Service area",
-    area: "Concepción, Talcahuano and nearby areas. Remote work available too.",
+    area: "In person in Concepción and nearby areas. Remote across Chile and worldwide.",
     form: {
       title: "Or leave your details",
       name: "Name",
@@ -372,9 +372,9 @@ export const en: Dictionary = {
     },
   },
   footer: {
-    text: "Websites and booking and management systems for businesses in Concepción and nearby areas.",
+    text: "Websites and booking and management systems for businesses in Concepción, across Chile and abroad.",
     areaTitle: "Service area",
-    area: "Concepción · Talcahuano · Remote",
+    area: "In person in Concepción and nearby areas · Remote worldwide",
     contactTitle: "Contact",
     navTitle: "Navigation",
     rights: "All rights reserved.",
