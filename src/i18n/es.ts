@@ -355,6 +355,9 @@ export const es = {
     bigCta: "Escríbeme por WhatsApp",
     waMessage:
       "Hola Carlos, vi la página de Zona Digital. Tengo un negocio y me gustaría ordenar mis reservas y ventas. ¿Podemos conversar?",
+    channelsLabel: "Canales de contacto",
+    emailLabel: "Correo",
+    callLabel: "Llamadas",
     areaTitle: "Zona de atención",
     area: "Presencial en Concepción y sus alrededores. Remoto en todo Chile y el extranjero.",
     form: {

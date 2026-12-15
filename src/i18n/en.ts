@@ -354,6 +354,9 @@ export const en: Dictionary = {
     bigCta: "Message me on WhatsApp",
     waMessage:
       "Hi Carlos, I saw the Zona Digital website. I have a business and I'd like to organize my bookings and sales. Can we talk?",
+    channelsLabel: "Contact channels",
+    emailLabel: "Email",
+    callLabel: "Phone calls",
     areaTitle: "Service area",
     area: "In person in Concepción and nearby areas. Remote across Chile and worldwide.",
     form: {

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, CircleCheck, LoaderCircle, MessageCircle, Send } from "lucide-react";
+import { ChevronDown, CircleCheck, LoaderCircle, Send } from "lucide-react";
 import { isValidContact } from "@/lib/contact";
 import { whatsappLink } from "@/lib/site";
 import type { Dictionary } from "@/i18n/es";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 type T = Dictionary["contact"]["form"];
 type Status = "idle" | "sending" | "success" | "error";
@@ -221,7 +222,7 @@ export function ContactForm({ t }: { t: T }) {
               rel="noopener noreferrer"
               className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 font-bold text-on-brand transition hover:brightness-110 sm:w-auto"
             >
-              <MessageCircle aria-hidden className="h-5 w-5 shrink-0" />
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
               {t.errorCta}
             </a>
           </div>

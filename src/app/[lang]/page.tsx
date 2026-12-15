@@ -31,6 +31,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     image: new URL("/og.png", site.url).toString(),
     logo: new URL("/apple-icon.png", site.url).toString(),
     telephone: site.phoneE164,
+    email: site.email,
     founder: {
       "@type": "Person",
       name: site.owner,

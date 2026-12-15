@@ -13,11 +13,16 @@ export const site = {
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
-  // Redes sociales: deja "" las que no tengas y no se mostrarán.
+  email: "zonadigitalcn@gmail.com",
+  // Nombre visible de cada red.
+  handles: {
+    instagram: "@zonadigitalcn",
+    facebook: "Zona Digital",
+  },
+  // Dirección completa de cada red. Con "" se muestra el nombre, pero sin enlace.
   social: {
-    instagram: "",
-    facebook: "",
-    linkedin: "",
+    instagram: "https://www.instagram.com/zonadigitalcn/",
+    facebook: "", // pendiente: pegar aquí el enlace de la página
   },
   // Foto para "Sobre mí": pon el archivo en /public (ej. "/carlos.jpg"). null = espacio reservado.
   photo: "/carlos.jpg" as string | null,

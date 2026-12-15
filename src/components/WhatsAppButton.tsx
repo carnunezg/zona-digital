@@ -1,5 +1,5 @@
-import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 type Props = {
   message?: string;
@@ -34,9 +34,8 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       className={`${base} ${sizes} ${variants} ${className}`}
     >
-      <MessageCircle
-        aria-hidden
-        className={`transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110 ${size === "lg" ? "h-6 w-6" : "h-4.5 w-4.5"}`}
+      <WhatsAppIcon
+        className={`shrink-0 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110 ${size === "lg" ? "h-6 w-6" : "h-4.5 w-4.5"}`}
       />
       {children}
     </a>

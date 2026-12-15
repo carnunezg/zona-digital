@@ -427,6 +427,86 @@ details[open]::details-content {
     opacity 0.25s,
     translate 0.35s var(--ease-out);
 }
+/* Canales de contacto: panel único con filas, sin colores de cada marca */
+.channels {
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--card-2), var(--card) 45%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent),
+    0 24px 60px -32px rgba(5, 12, 32, 0.55);
+}
+.channels > li + li {
+  border-top: 1px solid var(--line);
+}
+.channel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+}
+@media (min-width: 400px) {
+  .channel {
+    gap: 1rem;
+    padding-inline: 1.25rem;
+  }
+}
+.channel-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 20%, var(--card)),
+    color-mix(in srgb, var(--accent) 5%, var(--card))
+  );
+  transition:
+    color 0.3s,
+    background-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.4s var(--ease-out);
+}
+.channel-arrow {
+  color: var(--muted);
+  transition:
+    color 0.3s,
+    transform 0.4s var(--ease-out);
+}
+a.channel {
+  transition: background-color 0.3s;
+}
+a.channel:focus-visible {
+  outline-offset: -4px;
+  border-radius: 1.5rem;
+}
+@media (hover: hover) {
+  a.channel:hover {
+    background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  a.channel:hover .channel-icon,
+  .channel-icon-link:hover {
+    color: var(--on-brand);
+    background: var(--brand);
+    box-shadow: 0 10px 28px -10px rgba(46, 196, 230, 0.8);
+  }
+  a.channel:hover .channel-arrow {
+    color: var(--accent);
+    transform: translate(3px, -3px);
+  }
+  .channel-icon-link:hover {
+    transform: translateY(-3px);
+  }
+}
+
 @starting-style {
   .menu-sheet {
     opacity: 0;

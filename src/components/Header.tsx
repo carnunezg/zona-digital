@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { LangSwitch } from "./LangSwitch";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { localePath, type Locale } from "@/i18n/locales";
 import { whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 type Link = { href: string; label: string };
 type Props = {
@@ -102,7 +103,7 @@ export function Header({ lang, nav, navMore, tagline, cta, ctaShort, waMessage, 
             rel="noopener noreferrer"
             className="hidden h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold whitespace-nowrap text-on-brand transition hover:brightness-110 md:inline-flex"
           >
-            <MessageCircle aria-hidden className="h-4.5 w-4.5" />
+            <WhatsAppIcon className="h-4.5 w-4.5" />
             {ctaShort}
           </a>
           <button
