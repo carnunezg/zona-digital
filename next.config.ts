@@ -20,7 +20,11 @@ const nextConfig: NextConfig = {
     return [{ source: "/es", destination: "/", permanent: true }];
   },
   async rewrites() {
-    return [{ source: "/", destination: "/es" }];
+    return [
+      { source: "/", destination: "/es" },
+      // Sin esto, "/algo" calza con /[lang] y muestra el 404 genérico de Next en vez del nuestro.
+      { source: "/:slug((?!es$|en$)[^/.]+)", destination: "/no-encontrada/:slug" },
+    ];
   },
 };
 

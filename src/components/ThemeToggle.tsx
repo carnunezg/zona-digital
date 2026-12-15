@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Moon, Sun } from "lucide-react";
+import { themeColors } from "@/lib/theme";
 
 /**
  * Alterna data-theme en <html> y lo guarda en localStorage.
@@ -16,6 +17,7 @@ export function ThemeToggle({ label }: { label: string }) {
     const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
     const apply = () => {
       root.setAttribute("data-theme", next);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColors[next]);
       try {
         localStorage.setItem("theme", next);
       } catch {
@@ -52,7 +54,7 @@ export function ThemeToggle({ label }: { label: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="group inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink transition hover:border-accent hover:text-accent"
+      className="group inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-card text-ink transition hover:border-accent hover:text-accent"
     >
       <Sun aria-hidden className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90 light:hidden" />
       <Moon aria-hidden className="hidden h-5 w-5 transition-transform duration-500 group-hover:-rotate-12 light:block" />

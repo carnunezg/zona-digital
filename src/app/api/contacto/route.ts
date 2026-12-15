@@ -5,6 +5,8 @@
 //   CONTACT_FROM_EMAIL  remitente verificado en Resend (opcional)
 // Si no están configuradas, responde 503 y el sitio ofrece enviar el mensaje por WhatsApp.
 
+import { isEmail, isValidContact } from "@/lib/contact";
+
 const MAX = { name: 100, contact: 150, business: 150, interest: 60, message: 2000 };
 
 function clean(value: unknown, max: number) {
@@ -14,7 +16,9 @@ function clean(value: unknown, max: number) {
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const json: unknown = await request.json();
+    if (!json || typeof json !== "object") throw new Error("invalid");
+    body = json as Record<string, unknown>;
   } catch {
     return Response.json({ ok: false, error: "invalid" }, { status: 400 });
   }
@@ -32,6 +36,10 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "missing" }, { status: 400 });
   }
 
+  if (!isValidContact(contact)) {
+    return Response.json({ ok: false, error: "invalid_contact" }, { status: 400 });
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   if (!apiKey || !to) {
@@ -39,7 +47,7 @@ export async function POST(request: Request) {
   }
 
   const from = process.env.CONTACT_FROM_EMAIL || "Zona Digital <onboarding@resend.dev>";
-  const replyTo = contact.includes("@") ? contact : undefined;
+  const replyTo = isEmail(contact) ? contact : undefined;
   const text = [
     `Nombre: ${name}`,
     `Contacto: ${contact}`,
@@ -56,7 +64,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from,
         to: [to],
-        subject: `Nuevo contacto web: ${name}`,
+        subject: `Nuevo contacto web: ${name.replace(/\s+/g, " ")}`,
         text,
         ...(replyTo ? { reply_to: replyTo } : {}),
       }),

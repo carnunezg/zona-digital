@@ -24,7 +24,7 @@ export function Contact({ d }: { d: Dictionary }) {
             loop
             className="mt-8 w-full justify-between rounded-2xl px-7 py-6 sm:text-xl"
           >
-            <span className="display flex-1 text-left text-2xl sm:text-3xl">{c.bigCta}</span>
+            <span className="display flex-1 text-left text-2xl">{c.bigCta}</span>
             <span className="hidden font-bold sm:inline">{site.phoneDisplay}</span>
           </WhatsAppButton>
 
@@ -34,7 +34,7 @@ export function Contact({ d }: { d: Dictionary }) {
               <div>
                 <dt className="font-bold text-ink">WhatsApp</dt>
                 <dd>
-                  <a href={`tel:${site.phoneE164}`} className="text-muted hover:text-accent">
+                  <a href={`tel:${site.phoneE164}`} className="inline-flex min-h-9 items-center text-muted hover:text-accent">
                     {site.phoneDisplay}
                   </a>
                 </dd>

@@ -33,7 +33,7 @@ export function Logo({ tagline, compact = false }: { tagline: string; compact?: 
           ZONA <span className="text-accent">DIGITAL</span>
         </span>
         <span aria-hidden className="mt-1.5 block h-0.5 w-8 bg-accent" />
-        <span className="mt-1.5 hidden text-[0.6rem] font-semibold tracking-[0.28em] text-muted uppercase sm:block">
+        <span className={`mt-1.5 hidden text-[0.6rem] font-semibold tracking-[0.28em] text-muted uppercase sm:block ${compact ? "xl:hidden" : ""}`}>
           {tagline}
         </span>
       </span>

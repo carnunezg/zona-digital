@@ -1,12 +1,13 @@
 import { ArrowRight, Calendar, LayoutDashboard, Mail, MapPin, ShieldCheck } from "lucide-react";
 import type { Dictionary } from "@/i18n/es";
-import { HeroMockup } from "./HeroMockup";
+import type { Locale } from "@/i18n/locales";
+import { BookingDemo } from "./BookingDemo";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { DecoCircle, IconBox, stagger } from "./ui";
 
 const benefitIcons = [Calendar, LayoutDashboard, Mail, ShieldCheck];
 
-export function Hero({ d }: { d: Dictionary }) {
+export function Hero({ d, lang }: { d: Dictionary; lang: Locale }) {
   const h = d.hero;
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-24">
@@ -89,8 +90,8 @@ export function Hero({ d }: { d: Dictionary }) {
           </a>
         </div>
 
-        <div className="mt-16 sm:mt-20" data-tilt>
-          <HeroMockup m={h.mockup} />
+        <div className="mt-16 sm:mt-20">
+          <BookingDemo t={h.demo} lang={lang} />
         </div>
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -74,6 +74,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Header
         lang={lang}
         nav={d.nav}
+        navMore={d.navMore}
         tagline={d.brand.tagline}
         cta={d.cta.whatsapp}
         ctaShort={d.cta.whatsappShort}
@@ -81,7 +82,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         a11y={d.a11y}
       />
       <main id="contenido">
-        <Hero d={d} />
+        <Hero d={d} lang={lang} />
         <Marquee items={d.marquee} />
         <BeforeAfter d={d} />
         <Plans d={d} />

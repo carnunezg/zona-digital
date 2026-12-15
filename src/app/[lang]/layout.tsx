@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Anton, DM_Sans } from "next/font/google";
 import { getDictionary, hasLocale, localePath, locales } from "@/i18n/config";
 import { site } from "@/lib/site";
+import { themeColors, themeScript } from "@/lib/theme";
 import "../globals.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
@@ -13,7 +14,7 @@ export async function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0B1530",
+  themeColor: themeColors.dark,
 };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
@@ -57,10 +58,6 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-// Antes de pintar: aplica el tema guardado (predeterminado oscuro, como la marca) y activa las
-// animaciones de aparición. Si los efectos no cargan en 3,5 s, se desactivan para no ocultar contenido.
-const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}d.setAttribute("data-anim","");setTimeout(function(){if(!window.__zdMotion)d.removeAttribute("data-anim")},3500)})()`;
-
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -73,7 +70,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       className={`${anton.variable} ${dmSans.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript({ anim: true }) }} />
       </head>
       <body className="min-h-screen">{children}</body>
     </html>

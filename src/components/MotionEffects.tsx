@@ -9,6 +9,7 @@ import { useEffect } from "react";
  *  - [data-spotlight]  foco de luz que sigue al cursor
  *  - [data-tilt]       inclinación 3D según la posición del cursor
  *  - <header>          sombra al hacer scroll
+ *  - #contacto         marca <html data-at-contact> de ahí hacia abajo, para retirar el botón flotante
  */
 export function MotionEffects() {
   useEffect(() => {
@@ -100,6 +101,22 @@ export function MotionEffects() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     cleanups.push(() => window.removeEventListener("scroll", onScroll));
+
+    // --- Retirar el botón flotante al llegar a Contacto ---
+    const contact = document.getElementById("contacto");
+    if (contact && "IntersectionObserver" in window) {
+      const root = document.documentElement;
+      const contactIo = new IntersectionObserver(
+        ([entry]) =>
+          root.toggleAttribute("data-at-contact", entry.isIntersecting || entry.boundingClientRect.top < 0),
+        { rootMargin: "0px 0px -25% 0px" },
+      );
+      contactIo.observe(contact);
+      cleanups.push(() => {
+        contactIo.disconnect();
+        root.removeAttribute("data-at-contact");
+      });
+    }
 
     return () => cleanups.forEach((fn) => fn());
   }, []);

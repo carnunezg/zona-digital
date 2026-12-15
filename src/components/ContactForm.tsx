@@ -1,33 +1,65 @@
 "use client";
 
-import { useState } from "react";
-import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, CircleCheck, LoaderCircle, MessageCircle, Send } from "lucide-react";
+import { isValidContact } from "@/lib/contact";
 import { whatsappLink } from "@/lib/site";
 import type { Dictionary } from "@/i18n/es";
 
 type T = Dictionary["contact"]["form"];
-type Status = "idle" | "sending" | "success" | "error" | "invalid";
+type Status = "idle" | "sending" | "success" | "error";
+type Field = "name" | "contact" | "message";
+type Errors = Partial<Record<Field, string>>;
 
-const field =
-  "mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none";
+const TIMEOUT_MS = 15_000;
 
 export function ContactForm({ t }: { t: T }) {
   const [status, setStatus] = useState<Status>("idle");
+  const [errors, setErrors] = useState<Errors>({});
   const [waText, setWaText] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // Al enviar, el formulario desaparece: lleva el foco al resultado
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
+
+  function check(field: Field, value: string) {
+    if (!value.trim()) return t.errors[field];
+    if (field === "contact" && !isValidContact(value)) return t.errors.contactInvalid;
+    return undefined;
+  }
+
+  // Un campo ya marcado se vuelve a revisar mientras se corrige
+  function recheck(e: React.FormEvent<HTMLFormElement>) {
+    const el = e.target as HTMLInputElement;
+    const field = el.name as Field;
+    if (errors[field]) setErrors({ ...errors, [field]: check(field, el.value) });
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "sending") return;
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
 
-    if (!data.name?.trim() || !data.contact?.trim() || !data.message?.trim()) {
-      setStatus("invalid");
+    const found: Errors = {};
+    for (const field of ["name", "contact", "message"] as const) {
+      const error = check(field, data[field] ?? "");
+      if (error) found[field] = error;
+    }
+    setErrors(found);
+    const first = Object.keys(found)[0];
+    if (first) {
+      setStatus("idle");
+      (form.elements.namedItem(first) as HTMLElement | null)?.focus();
       return;
     }
 
     // Mensaje equivalente para WhatsApp, por si el envío falla
     const details = [
       `${t.name}: ${data.name}`,
+      `${t.contact}: ${data.contact}`,
       data.business ? `${t.business.replace(/\s*\(.*\)$/, "")}: ${data.business}` : "",
       data.interest ? `${t.interest} ${data.interest}` : "",
     ].filter(Boolean);
@@ -39,10 +71,10 @@ export function ContactForm({ t }: { t: T }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("success");
-      form.reset();
     } catch {
       setStatus("error");
     }
@@ -50,16 +82,50 @@ export function ContactForm({ t }: { t: T }) {
 
   if (status === "success") {
     return (
-      <div role="status" className="flex flex-col items-start gap-3 rounded-3xl border border-line bg-card p-8">
-        <CheckCircle2 aria-hidden className="h-10 w-10 text-accent" />
-        <p className="text-xl font-bold text-ink">{t.success}</p>
+      <div ref={successRef} tabIndex={-1} role="status" className="enter rounded-3xl border border-line bg-card p-6 text-ink outline-none sm:p-8">
+        <CircleCheck aria-hidden className="h-10 w-10 text-accent" />
+        <p className="mt-4 text-2xl font-bold">{t.successTitle}</p>
+        <p className="mt-2 text-lg text-muted">{t.success}</p>
+        <button type="button" onClick={() => setStatus("idle")} className="mt-6 inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-line bg-bg px-5 font-bold transition hover:border-accent hover:text-accent">
+          {t.another}
+        </button>
       </div>
     );
   }
 
+  const sending = status === "sending";
+  const hasErrors = Object.values(errors).some(Boolean);
+  const invalid = (field: Field) => ({
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby": errors[field] ? `error-${field}` : undefined,
+  });
+  const errorText = (field: Field) =>
+    errors[field] && (
+      <p id={`error-${field}`} className="mt-1.5 text-sm font-semibold text-danger">
+        {errors[field]}
+      </p>
+    );
+  const label = "block text-[0.9375rem] font-bold";
+  const star = (
+    <span aria-hidden className="text-danger">
+      {" "}
+      *
+    </span>
+  );
+
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-line bg-card p-6 sm:p-8">
-      <h3 className="text-2xl font-bold text-ink">{t.title}</h3>
+    <form
+      onSubmit={onSubmit}
+      onInput={recheck}
+      noValidate
+      aria-busy={sending}
+      aria-labelledby="form-title"
+      className="relative rounded-3xl border border-line bg-card p-5 text-ink sm:p-8"
+    >
+      <h3 id="form-title" className="text-2xl font-bold">
+        {t.title}
+      </h3>
+      <p className="mt-1 text-[0.9375rem] text-muted">{t.requiredHint}</p>
 
       {/* Campo trampa para bots, oculto a personas y lectores de pantalla */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -70,57 +136,92 @@ export function ContactForm({ t }: { t: T }) {
       </div>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-bold text-ink">
-          {t.name} <span className="text-accent">*</span>
-          <input name="name" required autoComplete="name" maxLength={100} className={field} />
-        </label>
-        <label className="block text-sm font-bold text-ink">
-          {t.contact} <span className="text-accent">*</span>
-          <input name="contact" required maxLength={150} className={field} />
-        </label>
-        <label className="block text-sm font-bold text-ink">
-          {t.business}
+        <div>
+          <label htmlFor="f-name" className={label}>
+            {t.name}
+            {star}
+          </label>
           <input
+            id="f-name"
+            name="name"
+            required
+            autoComplete="name"
+            maxLength={100}
+            className="field"
+            {...invalid("name")}
+          />
+          {errorText("name")}
+        </div>
+        <div>
+          <label htmlFor="f-contact" className={label}>
+            {t.contact}
+            {star}
+          </label>
+          <input id="f-contact" name="contact" required maxLength={150} className="field" {...invalid("contact")} />
+          {errorText("contact")}
+        </div>
+        <div>
+          <label htmlFor="f-business" className={label}>
+            {t.business}
+          </label>
+          <input
+            id="f-business"
             name="business"
             autoComplete="organization"
             maxLength={150}
             placeholder={t.businessPlaceholder}
-            className={field}
+            className="field"
           />
-        </label>
-        <label className="block text-sm font-bold text-ink">
-          {t.interest}
-          <select name="interest" defaultValue={t.interestOptions[t.interestOptions.length - 1]} className={field}>
-            {t.interestOptions.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
-        </label>
-        <label className="block text-sm font-bold text-ink sm:col-span-2">
-          {t.message} <span className="text-accent">*</span>
+        </div>
+        <div>
+          <label htmlFor="f-interest" className={label}>
+            {t.interest}
+          </label>
+          <div className="relative">
+            <select
+              id="f-interest"
+              name="interest"
+              defaultValue={t.interestOptions[t.interestOptions.length - 1]}
+              className="field"
+            >
+              {t.interestOptions.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
+            <ChevronDown aria-hidden className="pointer-events-none absolute top-3.5 right-3.5 h-5 w-5 text-muted" />
+          </div>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="f-message" className={label}>
+            {t.message}
+            {star}
+          </label>
           <textarea
+            id="f-message"
             name="message"
             required
             rows={4}
             maxLength={2000}
             placeholder={t.messagePlaceholder}
-            className={field}
+            className="field resize-y"
+            {...invalid("message")}
           />
-        </label>
+          {errorText("message")}
+        </div>
       </div>
 
-      <div aria-live="polite" className="mt-4 text-sm">
-        {status === "invalid" && <p className="font-semibold text-ink">{t.required}</p>}
+      <div aria-live="polite">
+        {hasErrors && <p className="mt-5 font-semibold text-danger">{t.required}</p>}
         {status === "error" && (
-          <div className="rounded-xl border border-line bg-bg p-4">
-            <p className="text-ink">{t.error}</p>
+          <div className="mt-5 border-t border-line pt-5">
+            <p className="font-semibold">{t.error}</p>
             <a
               href={whatsappLink(waText)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 font-bold text-on-brand"
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 font-bold text-on-brand transition hover:brightness-110 sm:w-auto"
             >
-              <MessageCircle aria-hidden className="h-4.5 w-4.5" />
+              <MessageCircle aria-hidden className="h-5 w-5 shrink-0" />
               {t.errorCta}
             </a>
           </div>
@@ -129,11 +230,15 @@ export function ContactForm({ t }: { t: T }) {
 
       <button
         type="submit"
-        disabled={status === "sending"}
-        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-ink px-6 py-3.5 font-bold text-bg transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        aria-disabled={sending}
+        className="mt-5 inline-flex min-h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-ink px-7 font-bold text-bg transition hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 aria-disabled:cursor-progress aria-disabled:opacity-60 sm:w-auto"
       >
-        <Send aria-hidden className="h-4.5 w-4.5" />
-        {status === "sending" ? t.sending : t.submit}
+        {sending ? (
+          <LoaderCircle aria-hidden className="h-4.5 w-4.5 animate-spin" />
+        ) : (
+          <Send aria-hidden className="h-4.5 w-4.5" />
+        )}
+        {sending ? t.sending : t.submit}
       </button>
     </form>
   );

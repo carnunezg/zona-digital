@@ -22,7 +22,7 @@ export function WhatsAppButton({
 }: Props) {
   const base =
     "group inline-flex items-center justify-center gap-2.5 rounded-xl font-bold transition duration-300 focus-visible:outline-offset-4 hover:-translate-y-0.5 active:translate-y-0";
-  const sizes = size === "lg" ? "px-6 py-4 text-base sm:text-lg" : "px-4 py-2.5 text-sm";
+  const sizes = size === "lg" ? "px-6 py-4 text-base sm:text-lg" : "min-h-11 px-5 py-2.5 text-sm";
   const variants =
     variant === "solid"
       ? `shine ${loop ? "shine-loop" : ""} bg-brand text-on-brand shadow-[0_8px_30px_-12px_rgba(46,196,230,0.7)] hover:shadow-[0_14px_40px_-10px_rgba(46,196,230,0.85)]`

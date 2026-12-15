@@ -52,10 +52,10 @@ export function Footer({ d }: { d: Dictionary }) {
           <h2 id="footer-nav" className="text-sm font-bold tracking-[0.2em] text-muted uppercase">
             {f.navTitle}
           </h2>
-          <ul className="mt-4 space-y-2">
-            {d.nav.map((item) => (
+          <ul className="mt-3">
+            {[...d.nav, ...d.navMore].map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="text-ink hover:text-accent">
+                <a href={item.href} className="inline-flex min-h-9 items-center text-ink hover:text-accent">
                   {item.label}
                 </a>
               </li>
@@ -70,7 +70,7 @@ export function Footer({ d }: { d: Dictionary }) {
               href={whatsappLink(d.cta.defaultMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-ink hover:text-accent"
+              className="inline-flex min-h-9 items-center font-bold text-ink hover:text-accent"
             >
               WhatsApp {site.phoneDisplay}
             </a>
