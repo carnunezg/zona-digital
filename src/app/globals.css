@@ -160,10 +160,9 @@ details[open] .faq-chevron {
   animation: none;
   mix-blend-mode: normal;
 }
+/* Antes de que arranque la animación, el tema nuevo no se ve (evita un destello) */
 :root[data-vt="theme"]::view-transition-new(root) {
-  mask-image: var(--ink);
-  mask-repeat: no-repeat;
-  mask-size: 0 0;
+  clip-path: circle(0 at 50% 0);
 }
 
 /* ---------- Aparición al hacer scroll ----------
