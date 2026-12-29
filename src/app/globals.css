@@ -154,11 +154,16 @@ details[open] .faq-chevron {
 @view-transition {
   navigation: auto;
 }
-/* Cambio de tema: círculo que se expande (la animación la dirige ThemeToggle) */
+/* Cambio de tema: mancha de tinta que se derrama (la animación la dirige ThemeToggle) */
 :root[data-vt="theme"]::view-transition-old(root),
 :root[data-vt="theme"]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+:root[data-vt="theme"]::view-transition-new(root) {
+  mask-image: var(--ink);
+  mask-repeat: no-repeat;
+  mask-size: 0 0;
 }
 
 /* ---------- Aparición al hacer scroll ----------
