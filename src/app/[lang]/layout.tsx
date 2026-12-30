@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: d.meta.title,
     description: d.meta.description,
     applicationName: site.name,
+    verification: { google: site.googleVerification },
     authors: [{ name: site.owner }],
     keywords:
       lang === "es"

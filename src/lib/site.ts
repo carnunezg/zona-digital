@@ -26,6 +26,8 @@ export const site = {
   },
   // Foto para "Sobre mí": pon el archivo en /public (ej. "/carlos.jpg"). null = espacio reservado.
   photo: "/carlos.jpg" as string | null,
+  // Código de Google Search Console (etiqueta HTML). Es público: solo prueba que la página es tuya.
+  googleVerification: "jEnwVClWKXSSjmPJT0k4r3K3Ws-fRX0wugoda97HmHs",
   year: 2026,
 } as const;
 
