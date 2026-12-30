@@ -67,7 +67,7 @@ export function Plans({ d }: { d: Dictionary }) {
                             <Check
                               aria-hidden
                               strokeWidth={3}
-                              className={`h-4 w-4 ${f ? "text-feat-accent" : "text-accent"}`}
+                              className={`icon-draw h-4 w-4 ${f ? "text-feat-accent" : "text-accent"}`}
                             />
                             {feat}
                           </li>

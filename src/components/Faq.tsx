@@ -13,7 +13,7 @@ export function Faq({ d }: { d: Dictionary }) {
             key={item.q}
             data-reveal
             style={stagger(i, 80)}
-            className="group rounded-2xl border border-line bg-card hover:border-accent/40 open:border-accent/60 open:shadow-[0_20px_50px_-30px_rgba(46,196,230,0.5)]"
+            className="group rounded-2xl elev border border-line bg-card hover:border-accent/40 open:border-accent/60 open:shadow-[0_20px_50px_-30px_rgba(46,196,230,0.5)]"
           >
             <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-lg font-bold text-ink">
               {item.q}

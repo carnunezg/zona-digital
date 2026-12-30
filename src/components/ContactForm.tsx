@@ -83,11 +83,20 @@ export function ContactForm({ t }: { t: T }) {
 
   if (status === "success") {
     return (
-      <div ref={successRef} tabIndex={-1} role="status" className="enter rounded-3xl border border-line bg-card p-6 text-ink outline-none sm:p-8">
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        role="status"
+        className="enter rounded-3xl elev border border-line bg-card p-6 text-ink outline-none sm:p-8"
+      >
         <CircleCheck aria-hidden className="h-10 w-10 text-accent" />
         <p className="mt-4 text-2xl font-bold">{t.successTitle}</p>
         <p className="mt-2 text-lg text-muted">{t.success}</p>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-6 inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-line bg-bg px-5 font-bold transition hover:border-accent hover:text-accent">
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="mt-6 inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-line bg-bg px-5 font-bold transition hover:border-accent hover:text-accent"
+        >
           {t.another}
         </button>
       </div>
@@ -121,7 +130,7 @@ export function ContactForm({ t }: { t: T }) {
       noValidate
       aria-busy={sending}
       aria-labelledby="form-title"
-      className="relative rounded-3xl border border-line bg-card p-5 text-ink sm:p-8"
+      className="relative rounded-3xl elev border border-line bg-card p-5 text-ink sm:p-8"
     >
       <h3 id="form-title" className="text-2xl font-bold">
         {t.title}

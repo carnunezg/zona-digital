@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { LoaderCircle, Maximize2, X } from "lucide-react";
 import type { Dictionary } from "@/i18n/es";
+import { blurData } from "@/lib/blur";
 
 type Item = Dictionary["projects"]["items"][number];
 type Labels = { view: string; close: string; desktop: string; mobile: string };
@@ -51,6 +52,8 @@ export function ProjectShots({ item, t }: { item: Item; t: Labels }) {
           <span className="relative block aspect-[16/10]">
             <Image
               src={item.desktop}
+              placeholder={blurData[item.desktop] ? "blur" : "empty"}
+              blurDataURL={blurData[item.desktop]}
               alt={item.desktopAlt}
               fill
               sizes="(min-width: 1024px) 560px, 92vw"
@@ -65,6 +68,8 @@ export function ProjectShots({ item, t }: { item: Item; t: Labels }) {
           >
             <Image
               src={item.mobile}
+              placeholder={blurData[item.mobile] ? "blur" : "empty"}
+              blurDataURL={blurData[item.mobile]}
               alt={item.mobileAlt}
               fill
               sizes="(min-width: 1024px) 190px, 30vw"
@@ -116,6 +121,8 @@ export function ProjectShots({ item, t }: { item: Item; t: Labels }) {
             (view === "desktop" ? (
               <Image
                 src={item.desktop}
+              placeholder={blurData[item.desktop] ? "blur" : "empty"}
+              blurDataURL={blurData[item.desktop]}
                 alt={item.desktopAlt}
                 width={1600}
                 height={1000}
@@ -126,6 +133,8 @@ export function ProjectShots({ item, t }: { item: Item; t: Labels }) {
             ) : (
               <Image
                 src={item.mobile}
+              placeholder={blurData[item.mobile] ? "blur" : "empty"}
+              blurDataURL={blurData[item.mobile]}
                 alt={item.mobileAlt}
                 width={w}
                 height={h}

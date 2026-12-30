@@ -18,7 +18,7 @@ export function Process({ d }: { d: Dictionary }) {
             <li key={s.title} data-reveal style={stagger(i, 180, 200)}>
               <div
                 data-spotlight
-                className="group lift relative h-full rounded-3xl border border-line bg-card p-7 hover:border-accent/50"
+                className="group lift relative h-full rounded-3xl elev border border-line bg-card p-7 hover:border-accent/50"
               >
                 <span
                   aria-hidden

@@ -32,7 +32,7 @@ export function About({ d }: { d: Dictionary }) {
               />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-                <LogoMark className="h-20 w-20 opacity-90" />
+                <LogoMark animate className="h-20 w-20 opacity-90" />
                 <p className="text-sm font-semibold text-muted">{a.photoPlaceholder}</p>
               </div>
             )}
@@ -42,7 +42,7 @@ export function About({ d }: { d: Dictionary }) {
               className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-navy/90 via-navy/40 to-transparent"
             />
             <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-navy/90 px-4 py-3">
-              <LogoMark className="h-9 w-9 shrink-0" />
+              <LogoMark animate className="h-9 w-9 shrink-0" />
               <div className="leading-tight">
                 <p className="font-bold text-cream">{a.name}</p>
                 <p className="text-sm text-[#A9B3CC]">{a.role}</p>
@@ -61,7 +61,7 @@ export function About({ d }: { d: Dictionary }) {
               {p}
             </p>
           ))}
-          <div className="mt-8 rounded-3xl border border-line bg-card p-6">
+          <div className="mt-8 rounded-3xl elev border border-line bg-card p-6">
             <h3 className="text-xl font-bold text-ink">{a.whyTitle}</h3>
             <p className="mt-2 text-muted">{a.whyText}</p>
           </div>

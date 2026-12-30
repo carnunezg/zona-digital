@@ -1,5 +1,33 @@
 /** Piezas de diseño reutilizables. */
 
+import { Children, cloneElement, isValidElement } from "react";
+
+/**
+ * Envuelve cada palabra de un título en <span class="word"> para que entren una tras otra.
+ * Respeta los elementos internos (ej. la palabra destacada en celeste).
+ */
+export function splitWords(node: React.ReactNode, counter = { i: 0 }): React.ReactNode {
+  return Children.map(node, (child) => {
+    if (typeof child === "string" || typeof child === "number") {
+      return String(child)
+        .split(/(\s+)/)
+        .map((part, k) =>
+          /^\s*$/.test(part) ? (
+            part
+          ) : (
+            <span key={k} className="word" style={{ "--w": counter.i++ } as React.CSSProperties}>
+              {part}
+            </span>
+          ),
+        );
+    }
+    if (isValidElement<{ children?: React.ReactNode }>(child)) {
+      return cloneElement(child, undefined, splitWords(child.props.children, counter));
+    }
+    return child;
+  });
+}
+
 /** Retraso escalonado para animaciones: style={stagger(i)} */
 export function stagger(i: number, step = 100, base = 0) {
   return { "--d": `${base + i * step}ms`, "--i": i } as React.CSSProperties;
@@ -39,8 +67,8 @@ export function SectionHeader({
       <p data-reveal className="eyebrow">
         {eyebrow}
       </p>
-      <h2 id={id} data-reveal style={stagger(1)} className="display mt-3 text-5xl text-ink sm:text-6xl lg:text-7xl">
-        {title}
+      <h2 id={id} data-reveal className="split-title display mt-3 text-5xl text-ink sm:text-6xl lg:text-7xl">
+        {splitWords(title)}
       </h2>
       {subtitle && (
         <p data-reveal style={stagger(2)} className="mt-4 text-lg text-muted sm:text-xl">
@@ -54,10 +82,7 @@ export function SectionHeader({
 /** Círculo decorativo grande, como en los anuncios. */
 export function DecoCircle({ className = "" }: { className?: string }) {
   return (
-    <div
-      aria-hidden
-      className={`pointer-events-none absolute -z-0 aspect-square rounded-full bg-deco ${className}`}
-    />
+    <div aria-hidden className={`pointer-events-none absolute -z-0 aspect-square rounded-full bg-deco ${className}`} />
   );
 }
 

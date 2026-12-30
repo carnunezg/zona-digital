@@ -1,15 +1,4 @@
-import {
-  Activity,
-  Clock,
-  Globe,
-  History,
-  Lock,
-  Mail,
-  MessageCircle,
-  Server,
-  ShieldCheck,
-  Zap,
-} from "lucide-react";
+import { Activity, Clock, Globe, History, Lock, Mail, MessageCircle, Server, ShieldCheck, Zap } from "lucide-react";
 import type { Dictionary } from "@/i18n/es";
 import { CountUp, DecoCircle, Section, stagger } from "./ui";
 
@@ -44,7 +33,7 @@ export function Maintenance({ d }: { d: Dictionary }) {
                   className={`lift relative h-full rounded-3xl p-7 sm:p-9 ${
                     f
                       ? "glow-border border-[3px] border-brand bg-feat text-feat-ink"
-                      : "border border-line bg-card text-ink hover:border-accent/50"
+                      : "elev border border-line bg-card text-ink hover:border-accent/50"
                   }`}
                 >
                   {f && (
@@ -52,9 +41,7 @@ export function Maintenance({ d }: { d: Dictionary }) {
                       {m.badge}
                     </span>
                   )}
-                  <p
-                    className={`text-xs font-bold tracking-[0.2em] uppercase ${f ? "text-feat-muted" : "text-muted"}`}
-                  >
+                  <p className={`text-xs font-bold tracking-[0.2em] uppercase ${f ? "text-feat-muted" : "text-muted"}`}>
                     {item.kicker}
                   </p>
                   <h3 className="display mt-3 text-4xl">{item.name}</h3>
@@ -86,10 +73,10 @@ export function Maintenance({ d }: { d: Dictionary }) {
             const Icon = includeIcons[i];
             return (
               <li key={inc} data-reveal="zoom" style={stagger(i, 70)}>
-                <div className="group flex h-full items-center gap-3 rounded-2xl border border-line bg-card-2 px-5 py-4 text-base font-bold text-ink transition duration-300 hover:-translate-y-1 hover:border-accent light:bg-card sm:text-lg">
+                <div className="group flex h-full items-center gap-3 rounded-2xl elev border border-line bg-card-2 px-5 py-4 text-base font-bold text-ink transition duration-300 hover:-translate-y-1 hover:border-accent light:bg-card sm:text-lg">
                   <Icon
                     aria-hidden
-                    className="h-5 w-5 shrink-0 text-accent transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-12"
+                    className="icon-draw h-5 w-5 shrink-0 text-accent transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-12"
                     strokeWidth={1.75}
                   />
                   {inc}
@@ -106,7 +93,7 @@ export function Maintenance({ d }: { d: Dictionary }) {
               const Icon = guaranteeIcons[i];
               return (
                 <li key={g.strong} data-reveal style={stagger(i, 110)} className="flex gap-3 text-ink/90">
-                  <Icon aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  <Icon aria-hidden className="icon-draw mt-0.5 h-5 w-5 shrink-0 text-accent" />
                   <span>
                     <strong className="text-ink">{g.strong}</strong>
                     {g.rest}

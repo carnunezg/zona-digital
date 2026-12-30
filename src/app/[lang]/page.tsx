@@ -15,6 +15,8 @@ import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Marquee } from "@/components/Marquee";
 import { MotionEffects } from "@/components/MotionEffects";
+import { Offer } from "@/components/Offer";
+import { Intro } from "@/components/Intro";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -72,6 +74,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       >
         {d.a11y.skip}
       </a>
+      <Intro tagline={d.brand.tagline} />
       <Header
         lang={lang}
         nav={d.nav}
@@ -87,6 +90,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Marquee items={d.marquee} />
         <BeforeAfter d={d} />
         <Plans d={d} />
+        <Offer d={d} lang={lang} />
         <Maintenance d={d} />
         <Projects d={d} />
         <Process d={d} />

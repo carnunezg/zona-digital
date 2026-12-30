@@ -19,7 +19,14 @@ type Props = {
   cta: string;
   ctaShort: string;
   waMessage: string;
-  a11y: { menuOpen: string; menuClose: string; theme: string; language: string; mainNav: string; home: string };
+  a11y: {
+    menuOpen: string;
+    menuClose: string;
+    theme: string;
+    language: string;
+    mainNav: string;
+    home: string;
+  };
 };
 
 export function Header({ lang, nav, navMore, tagline, cta, ctaShort, waMessage, a11y }: Props) {
@@ -70,7 +77,7 @@ export function Header({ lang, nav, navMore, tagline, cta, ctaShort, waMessage, 
   const current = (href: string) => (href === active ? "true" : undefined);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/[0.97]">
+    <header className="glass sticky top-0 z-40 border-b border-line/70">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a href={localePath(lang)} aria-label={a11y.home} className="flex min-h-11 shrink-0 items-center">
           <Logo tagline={tagline} compact />

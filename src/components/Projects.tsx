@@ -17,12 +17,17 @@ export function Projects({ d }: { d: Dictionary }) {
           <li key={item.id} data-reveal style={stagger(i, 150)}>
             <article
               data-spotlight
-              className="group lift grid items-center gap-8 rounded-3xl border border-line bg-card p-5 hover:border-accent/50 sm:p-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12"
+              className="group lift grid items-center gap-8 rounded-3xl elev border border-line bg-card p-5 hover:border-accent/50 sm:p-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12"
             >
               <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                 <ProjectShots
                   item={item}
-                  t={{ view: p.viewShots, close: p.closeShots, desktop: p.desktopShot, mobile: p.mobileShot }}
+                  t={{
+                    view: p.viewShots,
+                    close: p.closeShots,
+                    desktop: p.desktopShot,
+                    mobile: p.mobileShot,
+                  }}
                 />
               </div>
               <div>
@@ -80,7 +85,7 @@ export function Projects({ d }: { d: Dictionary }) {
           <h3 className="display text-4xl text-ink sm:text-5xl">{p.testimonialsTitle}</h3>
           <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {p.testimonials.map((t) => (
-              <li key={t.name} data-reveal className="rounded-3xl border border-line bg-card p-7">
+              <li key={t.name} data-reveal className="rounded-3xl elev border border-line bg-card p-7">
                 <figure>
                   <Quote aria-hidden className="h-7 w-7 text-accent" />
                   <blockquote className="mt-4 text-lg text-ink">{t.quote}</blockquote>
