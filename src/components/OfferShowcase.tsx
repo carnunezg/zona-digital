@@ -9,6 +9,9 @@ import { OFFER_MIN, OFFER_START, OFFER_STEP, money } from "@/lib/offer";
 
 type T = Dictionary["offer"]["show"];
 
+// La tarjeta de ejemplo sube de a poco: parte tres saltos antes del monto final
+const DEMO_FROM = Math.max(OFFER_MIN, OFFER_START - 3 * OFFER_STEP);
+
 // Duración de cada escena (ms)
 const DURATIONS = [5200, 5600, 6000, 4800];
 
@@ -144,13 +147,13 @@ export function OfferShowcase({ t, lang }: { t: T; lang: Locale }) {
 
 /** Escena 1: tarjeta donde el monto sube de a poco hasta la propuesta. */
 function PriceScene({ t, lang, animate }: { t: T; lang: Locale; animate: boolean }) {
-  const [count, setCount] = useState(OFFER_MIN);
+  const [count, setCount] = useState(DEMO_FROM);
   // Sin animación se muestra directo el monto final
   const amount = animate ? count : OFFER_START;
 
   useEffect(() => {
     if (!animate) return;
-    let n = OFFER_MIN;
+    let n = DEMO_FROM;
     let id: ReturnType<typeof setInterval>;
     const start = setTimeout(() => {
       id = setInterval(() => {

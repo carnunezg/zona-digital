@@ -217,13 +217,15 @@ export function OfferForm({ t, lang }: { t: T; lang: Locale }) {
           {t.projects.map((p, i) => (
             <label
               key={p}
-              className="relative flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-line-strong px-3 text-center text-[0.9375rem] leading-tight transition-colors hover:border-accent has-checked:border-brand has-checked:bg-brand/15 has-checked:font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+              className={`relative flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-line-strong px-3 text-center text-[0.9375rem] leading-tight transition-colors hover:border-accent has-checked:border-brand has-checked:bg-brand/15 has-checked:font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent ${
+                i === t.projects.length - 1 && t.projects.length % 2 ? "col-span-2" : ""
+              }`}
             >
               <input
                 type="radio"
                 name="project"
                 value={p}
-                defaultChecked={i === 0}
+                defaultChecked={i === t.defaultProject}
                 className="absolute inset-0 cursor-pointer opacity-0"
               />
               {p}

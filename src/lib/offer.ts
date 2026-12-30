@@ -1,6 +1,6 @@
 // Reglas de "Propón tu precio", compartidas por el formulario y la API.
 
-export const OFFER_MIN = 150_000;
+export const OFFER_MIN = 60_000;
 export const OFFER_MAX = 99_000_000;
 export const OFFER_STEP = 10_000;
 export const OFFER_START = 180_000; // monto que aparece al abrir el formulario
